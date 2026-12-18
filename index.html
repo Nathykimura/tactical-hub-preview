@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050b1b">
+  <link rel="icon" type="image/webp" href="assets/akari-gc-logo.webp">
+  <link rel="shortcut icon" type="image/webp" href="assets/akari-gc-logo.webp">
+  <link rel="apple-touch-icon" href="assets/akari-gc-logo.webp">
+  <title>AKARI GC | VALORANT</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101116;--panel:#191b23;--panel2:#222530;--line:#303440;--muted:#a5a9b5;--red:#55cfff;--white:#f5f6f8}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -15%,#102e4d 0,transparent 42%),var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif}
+    button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:8px 0 22px}
+    .brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;display:block;border-radius:12px;background-image:url("assets/akari-gc-logo.webp");background-size:cover;background-position:center;box-shadow:0 0 22px #25aaff30}
+    h1{font-size:19px;letter-spacing:.12em;margin:0}.sub{color:var(--muted);font-size:11px;letter-spacing:.16em}
+    .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:9px;padding:9px 13px;background:var(--panel2);color:var(--white);font-weight:650}.btn.primary{background:var(--red);border-color:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}
+    .hero{padding:38px 0 24px}.eyebrow{color:var(--red);font-size:12px;font-weight:800;letter-spacing:.18em}.hero h2{font-size:clamp(30px,5vw,52px);line-height:1.02;max-width:700px;margin:10px 0}.hero p{color:var(--muted);max-width:650px;margin:12px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 14px}.section-head h3{margin:0;font-size:20px}.muted{color:var(--muted)}.map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:13px}
+    .map-card{position:relative;isolation:isolate;overflow:hidden;height:190px;min-height:190px;padding:0;text-align:left;border:1px solid #ffffff24;border-radius:15px;background:#171920;color:var(--white);transition:transform .18s,border-color .18s,box-shadow .18s;box-shadow:0 7px 20px #0005}.map-card:hover{border-color:#ffffff70;transform:translateY(-3px);box-shadow:0 12px 26px #0008}.map-card-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2;transition:transform .3s}.map-card:hover .map-card-bg{transform:scale(1.045)}.map-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,7,12,.30) 0%,rgba(5,7,12,.05) 38%,rgba(5,7,12,.88) 100%)}.map-card-info{position:absolute;inset:0;padding:16px 18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end}.map-no{position:absolute;top:16px;left:18px;color:#fff;font-size:10px;font-weight:900;letter-spacing:.17em;text-shadow:0 1px 5px #000}.map-name{font-size:25px;line-height:1.05;font-weight:950;margin-top:auto;text-shadow:0 2px 8px #000}.map-foot{font-size:11px;color:#fff;margin-top:7px;text-shadow:0 1px 5px #000}.map-card-fallback{position:absolute;inset:0;background:linear-gradient(135deg,#343b55,#171920);z-index:-2}
+    .agenda-shell{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0 26px;overflow:hidden}.agenda-toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.agenda-toolbar strong{font-size:14px;min-width:145px}.agenda-toolbar .spacer{flex:1}.agenda-toggle{display:flex;border:1px solid var(--line);border-radius:9px;padding:3px;gap:3px}.agenda-toggle button{border:0;background:transparent;color:var(--muted);padding:7px 12px;border-radius:7px}.agenda-toggle button.active{background:#48232d;color:#ff9baa}.agenda-legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:14px 0}.agenda-legend span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--agenda-color,#c45b75);margin-right:6px}.agenda-calendar{display:grid;grid-template-columns:48px repeat(7,minmax(100px,1fr));min-width:780px;border:1px solid var(--line);border-radius:10px;overflow:hidden}.agenda-calendar.day-mode{grid-template-columns:48px minmax(220px,1fr);min-width:320px}.agenda-day-head{background:#191b23;border-bottom:1px solid var(--line);padding:10px 5px;text-align:center;font-size:11px;color:var(--muted)}.agenda-day-head strong{display:block;color:var(--white);font-size:13px;margin-top:4px}.agenda-time-head{background:#191b23;border-bottom:1px solid var(--line)}.agenda-time-axis{position:relative;background:#171920}.agenda-time-label{height:54px;box-sizing:border-box;border-bottom:1px solid #ffffff12;padding:5px 6px 0;text-align:right;color:var(--muted);font-size:10px}.agenda-day-column{position:relative;height:162px;background:#171920;border-left:1px solid var(--line);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 53px,#ffffff13 53px,#ffffff13 54px)}.agenda-event{position:absolute;left:4px;right:4px;min-height:36px;overflow:hidden;text-align:left;border:1px solid #c45b7580;border-left:3px solid #c45b75;border-radius:7px;background:#472633;color:#fff;padding:6px;font-size:11px;z-index:1}.agenda-event:hover{filter:brightness(1.18);z-index:2}.agenda-event strong{display:block;font-size:11px;line-height:1.25}.agenda-event small{display:block;color:#f0cbd4;margin-top:4px;font-size:10px}.agenda-empty{padding:18px;color:var(--muted);text-align:center;font-size:12px}.agenda-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.agenda-form-grid .field.full{grid-column:1/-1}@media(max-width:650px){.agenda-shell{padding:9px}.agenda-toolbar strong{min-width:unset}.agenda-form-grid{grid-template-columns:1fr}.agenda-form-grid .field.full{grid-column:auto}}
+    .crumb{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px;margin:25px 0 10px}.crumb button{background:none;border:0;color:var(--red);padding:0}.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.category{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-align:left;color:var(--white)}.category:hover{border-color:var(--red)}.category strong{display:block;font-size:18px}.category span{color:var(--muted);font-size:12px}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;margin:16px 0}.tactic{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:10px 0}.tactic h4{margin:0 0 5px;font-size:18px}
+    .map-vod-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:100%;min-width:0;box-sizing:border-box;overflow:hidden}.map-vod-card h4{margin:0}.map-vod-date{color:var(--muted);font-size:14px;line-height:1.4}.map-vod-card .btn{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;width:auto;max-width:100%;min-width:0;box-sizing:border-box;white-space:normal;margin:0}.map-vod-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}.map-vod-search{flex:1 1 240px;max-width:420px}.map-vod-count{font-size:12px;color:var(--muted)}.map-vod-items{display:grid;gap:8px}.map-vod-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.map-vod-info{display:flex;flex-direction:column;gap:4px;min-width:0}.map-vod-info strong{overflow-wrap:anywhere}.map-vod-row .btn{flex:0 0 auto;padding:8px 12px}.map-vod-footer{display:flex;justify-content:center;margin:12px 0}.map-vod-toggle{min-width:180px}@media(max-width:520px){.map-vod-row{align-items:flex-start}.map-vod-row .btn{font-size:12px;padding:7px 9px}}.tactic p{white-space:pre-wrap;color:#c4c7d0;margin:8px 0}.links{display:flex;gap:10px;flex-wrap:wrap}.links a{color:#ff8791;text-decoration:none}.links a:hover{text-decoration:underline}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted)}input,textarea,select{width:100%;background:#101218;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--white)}textarea{min-height:90px;resize:vertical}
+    .round-chart{margin:14px 0;padding:14px;background:#101218;border:1px solid var(--line);border-radius:10px}.round-chart h4{margin:0 0 12px}.round-chart-side{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:12px 0 7px;color:var(--accent)}.round-chart-row{display:grid;grid-template-columns:90px 82px minmax(70px,1fr);align-items:center;gap:8px;margin:7px 0}.round-chart-label,.round-chart-values{font-size:12px}.round-chart-values{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}.round-chart-bar{height:10px;border-radius:20px;overflow:hidden;background:#292d37;display:flex}.round-chart-wins{display:block;height:10px;background:#20a36b}.round-chart-losses{display:block;height:10px;background:#d65b5b}.round-chart-empty{opacity:.25}.round-chart-legend{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:11px;color:var(--muted)}.round-chart-legend i{width:9px;height:9px;border-radius:50%;margin-left:8px}
+    .round-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}.round-card{background:#101218;border:1px solid var(--line);border-radius:10px;padding:12px}.round-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.round-card label{display:block;font-size:11px;color:var(--muted);margin:7px 0 4px}.round-card textarea{min-height:58px}.round-card .round-meta{font-size:11px;color:var(--muted)}.round-important{display:flex!important;align-items:center;gap:8px;margin:10px 0 2px!important;padding:8px 10px;border:1px solid #765b25;border-radius:8px;background:#332b1b;color:#ffd98a!important;font-size:12px!important;font-weight:800}.round-important input{width:auto;accent-color:#e8b84d}.round-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.round-summary div{background:#101218;border:1px solid var(--line);border-radius:9px;padding:10px}.round-summary strong{display:block;font-size:19px}
+    .workspace-layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:24px;align-items:start;min-height:calc(100vh - 115px)}.workspace-sidebar{position:sticky;top:14px;align-self:start;min-height:calc(100vh - 150px);padding:14px 10px;background:#15171e;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;gap:5px}.sidebar-caption{font-size:10px;letter-spacing:.15em;color:var(--muted);font-weight:800;padding:8px 10px 12px}.side-link{width:100%;display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:#c6c9d1;text-align:left;font-weight:650;font-size:13px}.side-link span{width:18px;text-align:center;color:#ff7b86;font-size:17px}.side-link:hover{background:#222530;color:#fff}.side-link.active{background:#38232b;border-color:#63313a;color:#fff}.workspace-content{min-width:0;max-width:100%}.workspace-content>section{min-width:0}.sidebar-bottom{margin-top:auto;padding:15px 10px 5px;border-top:1px solid var(--line);font-size:10px;font-weight:900;letter-spacing:.13em;color:#e9eaf0}.sidebar-bottom span{display:block;font-size:9px;font-weight:500;color:var(--muted);margin-top:3px}.workspace-content #home .hero{padding-top:24px}.workspace-content .crumb{margin-top:12px}@media(max-width:760px){.workspace-layout{grid-template-columns:1fr;gap:12px}.workspace-sidebar{position:static;min-height:0;display:flex;flex-direction:row;overflow-x:auto;gap:4px;padding:8px}.sidebar-caption,.sidebar-bottom{display:none}.side-link{width:auto;white-space:nowrap;flex:0 0 auto;padding:9px 11px}.side-link span{display:none}.workspace-content #home .hero{padding-top:14px}}
+    .login-logo{width:116px;height:116px;margin:12px auto 8px}.login-logo img{width:100%;height:100%;object-fit:cover;border-radius:18px}.akari-welcome{position:relative;isolation:isolate;overflow:hidden;min-height:340px;margin:12px 0 24px;padding:30px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid #28608366;border-radius:18px;background:radial-gradient(ellipse at center,#102c48 0,#101721 55%,#111318 100%)}.akari-welcome-glow{position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 34%,#1b8bc733,transparent 48%)}.akari-welcome-logo{width:min(230px,52vw);aspect-ratio:1;object-fit:cover;border-radius:20px;filter:drop-shadow(0 10px 28px #078bce40)}.akari-welcome .eyebrow{color:#78dfff;margin-top:10px}.akari-welcome h2{font-size:clamp(34px,5vw,54px);letter-spacing:.16em;margin:5px 0;color:#effaff}.akari-welcome p{color:#b7cad8;margin:0}.akari-welcome-line{width:70px;height:2px;background:linear-gradient(90deg,transparent,#65d8ff,transparent);margin:18px 0 10px}.akari-welcome>span{font-size:9px;letter-spacing:.28em;color:#7d9aaf}.btn.primary{background:#1689bd;border-color:#1689bd}.btn.primary:hover{background:#1c9ed5}.hub-card{background:linear-gradient(135deg,#172c3b,#191b23);border-color:#28485b}.hub-card:hover{border-color:#55cfff;background:linear-gradient(135deg,#1b3b50,#1b1d25)}.hub-label{color:#72d9ff}.side-link.active{background:#142b3a;border-color:#245a78;color:#fff}.eyebrow{color:#70d9ff}.hidden{display:none!important}.notice{padding:12px 14px;border-radius:9px;background:#29232a;border:1px solid #63313a;color:#ffd9dc;margin:12px 0}.member-row{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}.pill{font-size:11px;padding:3px 8px;border-radius:30px;background:#173b2c;color:#9ae2bd}.pill.off{background:#45252b;color:#ffb4bc}
+    footer{border-top:1px solid var(--line);margin-top:50px;padding:18px 0;color:var(--muted);font-size:12px}
+    dialog{width:min(430px,calc(100% - 28px));border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--white);padding:22px}dialog::backdrop{background:#000b}.dialog-actions{display:flex;justify-content:end;gap:8px;margin-top:15px}
+    @media(max-width:620px){.shell{padding:16px}.form-grid{grid-template-columns:1fr}.hero{padding-top:28px}header{align-items:flex-start}.actions{justify-content:end}}
+    .hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+    .hub-card{min-height:185px;padding:24px;text-align:left;border:1px solid #343944;border-radius:16px;background:linear-gradient(135deg,#29232a,#191b23);color:var(--white);display:flex;flex-direction:column;align-items:flex-start;gap:9px;transition:.2s}
+    .hub-card:hover{transform:translateY(-3px);border-color:var(--red);background:linear-gradient(135deg,#38242b,#1b1d25)}
+    .hub-label{font-size:10px;letter-spacing:.18em;color:#ff7b86;font-weight:800}.hub-card strong{font-size:26px}.hub-card small{font-size:13px;color:var(--muted)}.hub-card b{font-size:10px;letter-spacing:.12em;margin-top:auto;padding-top:10px}
+    .players-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:20px;align-items:stretch}
+    .player-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:linear-gradient(160deg,#222530,#171920)}
+    .player-photo{height:230px;min-height:230px;position:relative;background:#111722;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0;box-sizing:border-box;isolation:isolate}.player-photo img.player-photo-bg{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);max-width:none;max-height:none;object-fit:cover;object-position:center;filter:blur(16px) brightness(.48);z-index:-1}.player-photo img.player-photo-main{position:relative;z-index:1;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center;background:transparent}.player-initial{font-size:56px;font-weight:900;color:#ffffff55}
+    .player-info{padding:15px}.player-info h3{margin:0 0 4px;font-size:19px}.player-function{display:inline-flex;align-items:center;padding:4px 9px;border:1px solid #2878a5;border-radius:5px;background:#12334b;color:#75d5ff;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+    .player-actions{padding:0 15px 15px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:auto;align-items:stretch}
+    .player-actions .btn{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:38px;box-sizing:border-box;padding:8px 5px;font-size:11px;line-height:1.15;white-space:normal;text-align:center;overflow-wrap:anywhere}
+    .player-details{padding:0 15px 15px;display:grid;gap:7px;font-size:12px;color:var(--muted);flex:1}.player-details strong{color:var(--text);font-weight:700}.player-detail{display:flex;gap:6px;align-items:flex-start;overflow-wrap:anywhere}.player-detail-label{color:#ff9aa3;min-width:78px;font-weight:700}
+    @media(max-width:620px){.hub-grid{grid-template-columns:1fr}.hub-card{min-height:160px}.player-photo{height:190px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="brand"><div class="mark" aria-label="Logo Akari GC"></div><div><h1>AKARI GC</h1><div class="sub">VALORANT · COMPETITIVE TEAM</div></div></div>
+    <div class="actions"><span id="who" class="muted"></span><button id="manageTeamBtn" class="btn hidden">Gerenciar equipe</button><button id="loginBtn" class="btn hidden">Entrar</button><button id="logoutBtn" class="btn hidden">Sair</button></div>
+  </header>
+  <main>
+    <section id="loginPage"><div class="panel" style="max-width:460px;margin:70px auto;padding:30px"><div class="eyebrow">AKARI GC · ACESSO DA EQUIPE</div><div class="login-logo"><img src="assets/akari-gc-logo.webp" alt="Logo Akari GC"></div><h2>AKARI GC</h2><p class="muted">Entre para acessar o espaço competitivo da equipe.</p><form id="loginPageForm"><div class="field"><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" required autocomplete="username"></div><div class="field" style="margin-top:10px"><label for="loginPassword">Senha</label><input id="loginPassword" type="password" required autocomplete="current-password"></div><div id="loginPageError" class="notice hidden"></div><button id="loginPageSubmit" class="btn primary" style="width:100%;margin-top:14px">ENTRAR NA EQUIPE</button></form></div></section>
+    <div id="workspaceLayout" class="workspace-layout hidden">
+      <aside class="workspace-sidebar">
+        <div class="sidebar-caption">AKARI GC · MENU</div>
+        <button class="side-link" data-section="scrimsPage"><span>▦</span> Agenda de scrims</button>
+        <button class="side-link" data-section="mapsHome"><span>◈</span> Mapas & táticas</button>
+        <button class="side-link" data-section="playersPage"><span>♙</span> Jogadoras</button>
+        <button class="side-link" data-section="tacticalReplayPage"><span>◎</span> Tactical Replay</button>
+        <button class="side-link" data-section="championshipsPage"><span>♛</span> Campeonatos</button>
+        <div class="sidebar-bottom">AKARI GC <span>TEAM PLAYBOOK</span></div>
+      </aside>
+      <div class="workspace-content">
+    <section id="home" class="hidden">
+      <div class="akari-welcome"><div class="akari-welcome-glow"></div><img class="akari-welcome-logo" src="assets/akari-gc-logo.webp" alt="Akari GC"><div class="eyebrow">VALORANT · COMPETITIVE TEAM</div><h2>AKARI GC</h2><p>Estratégia, disciplina e evolução. Um só time, um só objetivo.</p><div class="akari-welcome-line"></div><span>WELCOME TO THE TEAM SPACE</span></div>
+      <div class="section-head"><div><h3>Espaço da equipe</h3><div class="muted">Acesse as ferramentas da Akari GC.</div></div></div>
+      <div class="hub-grid">
+        <button class="hub-card" id="openPlayers"><span class="hub-label">01 · ELENCO</span><strong>Jogadoras</strong><small>Conheça quem faz parte da equipe.</small><b>ABRIR ELENCO ↗</b></button>
+        <button class="hub-card" id="openMaps"><span class="hub-label">02 · PREPARAÇÃO</span><strong>Mapas</strong><small>Consulte táticas, execuções e setups.</small><b>ABRIR MAPAS ↗</b></button>
+        <button class="hub-card" id="openScrims"><span class="hub-label">03 · EVOLUÇÃO</span><strong>Scrims</strong><small>Analise rounds e pontos de melhoria.</small><b>ABRIR SCRIMS ↗</b></button>
+        <button class="hub-card" id="openChampionships"><span class="hub-label">04 · COMPETIÇÃO</span><strong>Campeonatos</strong><small>Organize amistosos e partidas oficiais.</small><b>ABRIR PARTIDAS ↗</b></button>
+        
+      </div>
+    </section>
+    <section id="mapsHome" class="hidden">
+      <div class="crumb"><button id="mapsHomeCrumb">Início</button><span>/</span><span>Mapas</span></div>
+      <div class="hero"><div class="eyebrow">CENTRAL TÁTICA DA EQUIPE</div><h2>ESTUDE. EXECUTE.<br>DOMINE O MAPA.</h2><p>Escolha um mapa para consultar execuções, setups e estratégias da equipe.</p></div>
+      <div class="section-head"><div><h3>Selecione o mapa</h3><div class="muted">13 mapas · conteúdo organizado por estratégia</div></div></div>
+      <div id="mapGrid" class="map-grid"></div>
+    </section>
+    <section id="playersPage" class="hidden">
+      <div class="crumb"><button id="playersHome">Início</button><span>/</span><span>Jogadoras</span></div>
+      <div class="hero"><div class="eyebrow">NOSSO ELENCO</div><h2>QUEM SOMOS<br>DENTRO DO JOGO.</h2><p>As pessoas, funções e identidades que formam a equipe.</p></div>
+      <div id="playersGrid" class="players-grid"><div class="panel muted">Carregando elenco...</div></div>
+    </section>
+    <section id="mapPage" class="hidden"><div class="crumb"><button id="homeCrumb">Mapas</button><span>/</span><span id="mapCrumb"></span></div><div class="hero"><div class="eyebrow">MAPA SELECIONADO</div><h2 id="mapTitle"></h2><p>Escolha uma categoria para consultar as táticas.</p></div><div id="categoryGrid" class="category-grid"></div><div class="section-head" style="margin-top:28px"><div><div class="eyebrow">BIBLIOTECA DE VÍDEOS</div><h3>VODs deste mapa</h3><div class="muted">Os vídeos mais recentes aparecem primeiro.</div></div></div><div id="mapVodsList"><div class="panel muted">Carregando VODs...</div></div></section>
+    <section id="categoryPage" class="hidden"><div class="crumb"><button id="mapCrumbBtn">Voltar ao mapa</button><span>/</span><span id="categoryCrumb"></span></div><div class="section-head"><div><div class="eyebrow" id="categoryMap"></div><h3 id="categoryTitle"></h3></div><button id="newTacticBtn" class="btn primary hidden">+ Nova tática</button></div><div id="tacticList"></div><div id="emptyTactics" class="panel muted">Ainda não há táticas cadastradas nesta categoria.</div>
+      <form id="tacticForm" class="panel hidden"><h3 style="margin-top:0">Cadastrar tática</h3><div class="form-grid">
+        <div class="field full"><label for="tacticName">Nome da estratégia *</label><input id="tacticName" required maxlength="90" placeholder="Ex.: Pistol A — execução rápida"></div>
+        <div class="field full"><label for="tacticDescription">Descrição / funções das jogadoras</label><textarea id="tacticDescription" placeholder="Explique a execução, posições e responsabilidades..."></textarea></div>
+        <div class="field full"><label for="videoUrl">Link de vídeo</label><input id="videoUrl" type="url" placeholder="https://..."></div>
+        <div class="field"><label for="imageFile">Escolher print/imagem do computador (opcional)</label><input id="imageFile" type="file" accept="image/*"></div>
+        <div class="field"><label for="pdfFile">Escolher PDF do computador (opcional)</label><input id="pdfFile" type="file" accept="application/pdf"></div>
+        
+        
+        <div class="field full"><div id="uploadStatus" class="muted" aria-live="polite">Arquivos: até 20 MB cada. Formatos aceitos: imagens e PDF.</div></div>
+      </div><div class="actions" style="justify-content:end;margin-top:14px"><button type="button" id="cancelTactic" class="btn">Cancelar</button><button class="btn primary" type="submit">Salvar tática</button></div></form>
+    </section>
+    <section id="scrimsPage" class="hidden">
+      <div class="crumb"><button id="scrimsHome">Início</button><span>/</span><span>Scrims</span></div>
+      <div class="hero"><div class="eyebrow">ANÁLISE COLETIVA</div><h2>SCRIMS &amp;<br>EVOLUÇÃO</h2><p>Registre o que aconteceu, identifique os problemas e transforme cada partida em um plano de treino.</p></div>
+      <div class="section-head"><div><h3>Agenda da equipe</h3><div class="muted">Planeje as scrims da semana, de segunda a domingo.</div></div><button id="newAgendaBtn" class="btn primary hidden">+ Agendar atividade</button></div>
+      <div class="agenda-shell">
+        <div class="agenda-toolbar"><button id="agendaPrev" class="btn" aria-label="Semana anterior">‹</button><button id="agendaToday" class="btn">Esta semana</button><button id="agendaNext" class="btn" aria-label="Próxima semana">›</button><strong id="agendaRange"></strong><span class="spacer"></span><div class="agenda-toggle"><button id="agendaWeekBtn" class="active" type="button">Semana</button><button id="agendaDayBtn" type="button">Dia</button></div></div>
+        <div class="agenda-legend"><span style="--agenda-color:#c45b75">Scrim</span><span style="--agenda-color:#8b72d8">Tático</span><span style="--agenda-color:#4c91d8">Treino coletivo</span><span style="--agenda-color:#c99b43">Análise de VOD</span><span style="--agenda-color:#2caa88">Reunião</span><span style="--agenda-color:#858b98">Outro</span></div>
+        <div id="agendaCalendarScroll" style="overflow-x:auto;margin-top:12px"><div id="agendaCalendar" class="agenda-calendar"></div></div>
+        <div id="agendaEmpty" class="agenda-empty hidden">Nenhuma scrim agendada neste período.</div>
+      </div>
+      <div id="agendaForm" class="panel hidden">
+        <h3 id="agendaFormTitle" style="margin-top:0">Agendar atividade</h3>
+        <form id="agendaFormElement">
+          <div class="agenda-form-grid">
+            <div class="field"><label for="agendaDate">Dia *</label><input id="agendaDate" type="date" required></div>
+            <div class="field"><label for="agendaStart">Horário de início (18h às 21h) *</label><input id="agendaStart" type="time" min="18:00" max="20:59" value="19:00" required></div>
+            <div class="field"><label for="agendaDuration">Duração</label><select id="agendaDuration"><option value="30">30 minutos</option><option value="60">1 hora</option><option value="90" selected>1h30</option><option value="120">2 horas</option><option value="150">2h30</option><option value="180">3 horas</option></select></div>
+            <div class="field"><label for="agendaType">Tipo de atividade *</label><select id="agendaType" required><option value="Scrim">Scrim</option><option value="Tático">Tático</option><option value="Treino coletivo">Treino coletivo</option><option value="Análise de VOD">Análise de VOD</option><option value="Reunião">Reunião</option><option value="Outro">Outro</option></select></div><div class="field"><label for="agendaOpponent">Adversário / identificação</label><input id="agendaOpponent" maxlength="80" placeholder="Ex.: Equipe adversária ou foco do treino"></div>
+            <div class="field"><label for="agendaMap">Mapa previsto</label><select id="agendaMap"><option value="">A definir</option></select></div>
+            <div class="field"><label for="agendaStatus">Status</label><select id="agendaStatus"><option value="Agendada">Agendada</option><option value="Confirmada">Confirmada</option><option value="Cancelada">Cancelada</option></select></div>
+            <div class="field full"><label for="agendaNotes">Observações</label><textarea id="agendaNotes" rows="2" placeholder="Servidor, lobby, observações..."></textarea></div>
+          </div>
+          <div id="agendaFormError" class="notice hidden"></div>
+          <div class="actions" style="justify-content:end;margin-top:12px"><button type="button" id="cancelAgenda" class="btn">Cancelar</button><button id="saveAgenda" class="btn primary" type="submit">Salvar agendamento</button></div>
+        </form>
+      </div>
+      <div class="section-head"><div><h3>Histórico de scrims</h3><div class="muted">Resultados, dificuldades e aprendizados da equipe.</div></div><button id="newScrimBtn" class="btn primary hidden">+ Registrar scrim</button></div>
+      <div id="scrimForm" class="panel hidden">
+        <h3 style="margin-top:0">Nova análise de scrim</h3>
+        <form id="scrimFormElement">
+          <div class="form-grid">
+            <div class="field"><label for="scrimDate">Data da scrim *</label><input id="scrimDate" type="date" required></div>
+            <div class="field"><label for="scrimMap">Mapa *</label><select id="scrimMap" required><option value="">Selecione o mapa</option></select></div>
+<div class="field" id="scrimModeField"><label for="scrimRecordMode">Tipo de registro</label><select id="scrimRecordMode"><option value="analysis">Análise completa</option><option value="video">Somente guardar o vídeo</option></select><div class="muted" style="font-size:12px">Para partidas em que você só quer compartilhar o VOD.</div></div>
+            <div class="field"><label for="scrimOpponent">Time adversário</label><input id="scrimOpponent" maxlength="80" placeholder="Nome do time"></div>
+            <div class="field"><label for="scrimComp">Composição / observação</label><input id="scrimComp" maxlength="120" placeholder="Ex.: composição padrão"></div>
+            <div class="field full"><label for="scrimYoutube">Link do vídeo da scrim no YouTube</label><input id="scrimYoutube" type="url" maxlength="500" placeholder="https://www.youtube.com/watch?v=..."><div class="muted" style="font-size:12px">Cole o link do vídeo para a equipe assistir e revisar os rounds.</div></div>
+            <div id="scrimAnalysisFields" class="field full"><div class="form-grid"><div class="field full"><label>Escalação da nossa equipe — selecione 5 integrantes *</label><div id="scrimLineup" class="panel" style="margin:0;padding:10px"><span class="muted">Carregando integrantes...</span></div><div id="lineupCount" class="muted">0 de 5 selecionadas</div></div>
+            <div class="field full"><label for="scrimFirstSide">Qual lado nosso time começou? *</label><select id="scrimFirstSide" required><option value="Ataque">Começamos no Ataque</option><option value="Defesa">Começamos na Defesa</option></select><div class="muted" style="font-size:12px">Os rounds 1–12 usam esse lado; do 13 ao 24, o lado troca automaticamente.</div></div>
+            <div class="field full"><label>Registro dos 24 rounds *</label><div id="scrimRounds" class="round-grid"></div></div>
+            <div class="field full"><label>Problemas observados</label><div id="scrimIssues" class="panel" style="margin:0;padding:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px"></div></div>
+            <div class="field full"><label for="scrimNotes">Anotações da Coach — o que aconteceu?</label><textarea id="scrimNotes" placeholder="Ex.: perdemos espaço no começo do round; rotações demoradas; dificuldade para executar o retake..."></textarea></div>
+            <div class="field full"><label for="scrimNext">O que precisamos trabalhar no próximo treino?</label><textarea id="scrimNext" placeholder="Defina os principais focos de correção..."></textarea></div></div></div>
+          </div>
+          <div id="scrimFormError" class="notice hidden"></div>
+          <div id="scrimDraftStatus" class="muted" style="font-size:12px;margin-top:10px">Rascunho salvo automaticamente neste dispositivo.</div><div class="actions" style="justify-content:space-between;margin-top:14px"><button type="button" id="discardScrimDraft" class="btn">Descartar rascunho</button><div class="actions"><button type="button" id="cancelScrim" class="btn">Fechar por enquanto</button><button id="saveScrimBtn" class="btn primary" type="submit">Salvar análise</button></div></div>
+        </form>
+      </div>
+      <div id="scrimList"><div class="panel muted">Carregando histórico...</div></div>
+    </section>
+    <section id="vodNotesPage" class="hidden"><div class="crumb"><button id="vodNotesBack">Voltar ao mapa</button><span>/</span><span id="vodNotesCrumb">VOD</span></div><div class="hero"><div class="eyebrow">REVISÃO DE VOD</div><h2 id="vodNotesTitle">APONTAMENTOS</h2><p id="vodNotesSubtitle">Momentos importantes para revisar em equipe.</p></div><div class="panel" style="margin-bottom:16px"><div class="actions" style="justify-content:space-between"><strong>Vídeo da scrim</strong><a id="vodNotesVideo" class="btn primary" target="_blank" rel="noopener noreferrer">Assistir no YouTube ↗</a></div></div>
+      <div class="panel"><div class="actions" style="justify-content:space-between;align-items:center"><div><strong>Tactical Replay</strong><div class="muted" style="font-size:12px">Replay por round e correções da análise automática.</div></div><button id="openTacticalReplayBtn" class="btn primary" type="button">Abrir Tactical Replay</button></div></div><div id="vodNoteEditor" class="panel hidden"><h3 style="margin-top:0">Adicionar apontamento</h3><form id="vodNoteForm"><div class="form-grid"><div class="field"><label for="vodNoteRound">Round *</label><input id="vodNoteRound" type="number" min="1" max="24" required placeholder="1 a 24"></div><div class="field"><label for="vodNoteTime">Minuto do vídeo (opcional)</label><input id="vodNoteTime" maxlength="12" placeholder="Ex.: 12:34"></div><div class="field full"><label for="vodNoteText">O que devemos observar? *</label><textarea id="vodNoteText" required maxlength="1200" placeholder="Descreva o momento, a decisão ou o ponto tático que merece revisão..."></textarea></div></div><div id="vodNoteError" class="notice hidden"></div><div class="actions" style="justify-content:end;margin-top:12px"><button class="btn primary" type="submit">Salvar apontamento</button></div></form></div><div class="section-head"><div><h3>Rounds importantes</h3><div class="muted">Os apontamentos ficam disponíveis para toda a equipe.</div></div></div><div id="vodNotesList"><div class="panel muted">Carregando apontamentos...</div></div></section>
+    <section id="tacticalReplayPage" class="hidden">
+      <div class="crumb"><button id="tacticalReplayBack">Voltar ao VOD</button><span>/</span><span>Tactical Replay</span></div>
+      <div class="hero"><div class="eyebrow">AKARI GC · ANÁLISE DE PARTIDA</div><h2>TACTICAL REPLAY</h2><p>Revisão round por round. A análise automática será a fonte principal; os campos abaixo servem para corrigir resultados quando necessário.</p></div>
+      <div class="panel">
+        <div class="actions" style="justify-content:space-between"><div><strong id="tacticalReplayMatchTitle">VOD selecionado</strong><div id="tacticalReplayStatus" class="muted" style="font-size:12px;margin-top:4px">Preparando análise...</div></div><a id="tacticalReplayWatch" class="btn" target="_blank" rel="noopener noreferrer">Abrir VOD ↗</a></div>
+        <div style="margin-top:14px;position:relative;padding-top:56.25%;background:#090d14;border-radius:10px;overflow:hidden"><iframe id="tacticalReplayFrame" title="VOD da partida" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+      </div>
+      <div class="panel">
+        <div class="section-head" style="margin-top:0"><div><h3>Rounds</h3><div class="muted" style="font-size:12px">Selecione um dos 24 rounds para revisar os dados detectados.</div></div><select id="tacticalReplayRound" style="max-width:130px"></select></div>
+        <div class="round-summary" id="tacticalReplayRoundSummary"></div>
+        <div class="form-grid" style="margin-top:14px">
+          <div class="field"><label for="trSide">Lado da Akari</label><select id="trSide"><option value="">Aguardando análise</option><option value="attack">Ataque</option><option value="defense">Defesa</option></select></div>
+          <div class="field"><label for="trEconomy">Economia</label><select id="trEconomy"><option value="">Aguardando análise</option><option value="pistol">Pistol</option><option value="eco">Eco</option><option value="anti-eco">Anti-eco</option><option value="half-buy">Half-buy</option><option value="full-buy">Full-buy</option></select></div>
+          <div class="field"><label for="trResult">Resultado do round</label><select id="trResult"><option value="">Aguardando análise</option><option value="win">Vitória</option><option value="loss">Derrota</option></select></div>
+          <div class="field"><label for="trSpike">Spike</label><select id="trSpike"><option value="">Não identificada</option><option value="dropped-visible">Drop visível para a Akari</option><option value="planted">Plantada</option><option value="defused">Desarmada</option><option value="exploded">Explodiu</option></select></div>
+          <div class="field full"><label for="trEvents">Eventos detectados (editável)</label><textarea id="trEvents" placeholder="A IA preencherá os eventos identificados neste round."></textarea></div>
+        </div>
+        <div class="section-head"><div><h3>Posições das jogadoras</h3><div class="muted" style="font-size:12px">Somente as cinco jogadoras da Akari. O X representa a posição de morte.</div></div></div>
+        <div id="tacticalReplayPlayers" class="round-grid"></div>
+        <div class="actions" style="justify-content:space-between;margin-top:14px"><span id="tacticalReplaySaveStatus" class="muted" style="font-size:12px">Correções opcionais.</span><button id="saveTacticalReplayRound" class="btn primary">Salvar correções deste round</button></div>
+      </div>
+    </section>
+    <section id="championshipsPage" class="hidden">
+      <div class="crumb"><button id="championshipsHome">Início</button><span>/</span><span>Campeonatos</span></div>
+      <div class="hero"><div class="eyebrow">PARTIDAS OFICIAIS & AMISTOSOS</div><h2>PREPARADAS<br>PARA COMPETIR.</h2><p>Um espaço separado para registrar cada amistoso e partida de campeonato, com análise própria.</p></div>
+      <div class="panel"><div class="eyebrow">MÓDULO DE PARTIDAS</div><h3>Organização de campeonatos</h3><p class="muted">A área está criada. O próximo passo será cadastrar cada partida (Partida 01, Partida 02...) e sua análise individual, sem misturar os dados com as scrims.</p></div>
+    </section>
+    <section id="adminPage" class="hidden"><div class="crumb"><button id="adminHome">Mapas</button><span>/</span><span>Administração</span></div><div class="hero"><div class="eyebrow">ÁREA RESTRITA</div><h2>GERENCIAMENTO<br>DA EQUIPE</h2><p>Cadastre o UID de cada integrante depois de criar a conta dela no Firebase Authentication.</p></div>
+      <form id="memberForm" class="panel"><h3 style="margin-top:0">Adicionar integrante</h3><div class="form-grid"><div class="field"><label for="memberName">Nome</label><input id="memberName" required placeholder="Nome da jogadora"></div><div class="field"><label for="memberUid">UID do Firebase Authentication</label><input id="memberUid" required placeholder="UID da conta"></div><div class="field"><label for="memberRole">Cargo</label><select id="memberRole"><option value="player">Jogadora</option><option value="igl">IGL</option><option value="analyst">Analista</option></select></div></div><div class="actions" style="justify-content:end;margin-top:12px"><button class="btn primary">Adicionar acesso</button></div></form>
+      <div class="panel"><h3 style="margin-top:0">Integrantes cadastradas</h3><div id="memberList" class="muted">Carregando...</div></div>
+    </section>
+      </div>
+    </div>
+  </main>
+  <footer>AKARI GC · Competitive Team · Acesso restrito à equipe</footer>
+</div>
+<dialog id="loginDialog"><form id="loginForm"><h3 style="margin-top:0">Acesso da equipe</h3><p class="muted">Entre com seu e-mail e senha cadastrados pela coach.</p><div class="field"><label for="email">E-mail</label><input id="email" type="email" required autocomplete="username"></div><div class="field" style="margin-top:10px"><label for="password">Senha</label><input id="password" type="password" required autocomplete="current-password"></div><div id="loginError" class="notice hidden"></div><div class="dialog-actions"><button type="button" id="closeLogin" class="btn">Cancelar</button><button class="btn primary">Entrar</button></div></form></dialog>
+<div id="globalNotice" class="notice hidden" style="position:fixed;bottom:16px;left:16px;right:16px;max-width:600px;margin:auto;z-index:5"></div>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+  import { getFirestore, collection, query, where, getDocs, getDoc, doc, setDoc, addDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBpOJ1PNntM0T3yhSx2b3Fy0Pi8wFts9A0",
+    authDomain: "akari-gc-replay-test.firebaseapp.com",
+    projectId: "akari-gc-replay-test",
+    storageBucket: "akari-gc-replay-test.firebasestorage.app",
+    messagingSenderId: "666218429052",
+    appId: "1:666218429052:web:6102ea51a62375e1d927f9"
+  };;
+  const COACH_UID = "CONFIGURE_TEST_COACH_UID";
+  const SUPABASE_URL = "https://icaquefzjpjeknipwilv.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_w6nwwb4xF6wNlimncpQ_qQ_xxYarZIt";
+  const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+  const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    accessToken: async () => auth.currentUser ? await auth.currentUser.getIdToken() : null
+  });
+  const maps = ["Ascent","Abyss","Bind","Breeze","Corrode","Fracture","Haven","Icebox","Lotus","Pearl","Split","Summit","Sunset"];
+  const categories = [
+    ["pistol","Pistol","Rounds pistola"],["anti-eco","Anti-Eco","Contra compras econômicas"],
+    ["full-buy","Full Buy","Compra completa"],["ataque","Ataque","Execuções e domínio de espaço"],
+    ["defesa","Defesa","Setups e posicionamentos"],["retake","Retake","Retomada de bomb"],
+    ["outros","Outras táticas","Estratégias personalizadas"]
+  ];
+  let currentUser=null,isCoach=false,isIgl=false,isAnalyst=false,currentRole="player",editingAgendaId=null,activeMap="",activeCategory=null,editingTacticId=null,editingImagePath="",editingPdfPath="",activeVodId="",activeVod=null;
+  const canManageTactics = () => isCoach || isIgl || isAnalyst;
+  const $ = id => document.getElementById(id);
+  function notice(message){$("globalNotice").textContent=message;$("globalNotice").classList.remove("hidden");setTimeout(()=>$("globalNotice").classList.add("hidden"),4500)}
+  const appSections=["loginPage","home","mapsHome","playersPage","mapPage","categoryPage","adminPage","scrimsPage","vodNotesPage","tacticalReplayPage","championshipsPage"];
+  function show(section,push=true){if(!appSections.includes(section))section=currentUser?"home":"loginPage";appSections.forEach(id=>$(id)?.classList.toggle("hidden",id!==section));$("workspaceLayout")?.classList.toggle("hidden",!currentUser||section==="loginPage");document.querySelectorAll(".side-link[data-section]").forEach(b=>b.classList.toggle("active",b.dataset.section===section||(b.dataset.section==="mapsHome"&&["mapPage","categoryPage"].includes(section))));if(push&&currentUser&&section!=="loginPage"&&history.state?.section!==section)history.pushState({section},"","#"+section)}
+
+  let tacticalReplayRoundData={}, tacticalReplayMembers=[];
+  function youtubeEmbedUrl(url){
+    try{const u=new URL(url);let id="";if(u.hostname.includes("youtu.be"))id=u.pathname.slice(1);else if(u.pathname==="/live"||u.pathname.startsWith("/live/"))id=u.pathname.split("/")[2]||u.pathname.split("/")[1];else if(u.pathname.startsWith("/embed/"))id=u.pathname.split("/")[2];else id=u.searchParams.get("v")||"";return id?"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id):""}catch(e){return ""}
+  }
+  async function openTacticalReplay(){
+    if(!activeVod?.id)return notice("Abra um VOD salvo para iniciar o Tactical Replay.");
+    $("tacticalReplayMatchTitle").textContent=(activeVod.map||"Mapa não informado")+" · "+(activeVod.opponent||"Scrim");
+    $("tacticalReplayWatch").href=activeVod.youtubeUrl||"#";
+    $("tacticalReplayFrame").src=youtubeEmbedUrl(activeVod.youtubeUrl||"");
+    $("tacticalReplayStatus").textContent="VOD vinculado. Motor de visão computacional ainda precisa ser conectado para preencher posições e eventos automaticamente.";
+    const selector=$("tacticalReplayRound");selector.innerHTML="";
+    for(let n=1;n<=24;n++){const o=document.createElement("option");o.value=String(n);o.textContent="Round "+n;selector.append(o)}
+    try{const snap=await getDocs(query(collection(db,"users"),where("active","==",true)));tacticalReplayMembers=snap.docs.map(d=>({uid:d.id,...d.data()})).slice(0,5)}catch(e){tacticalReplayMembers=[]}
+    await loadTacticalReplayRound(1);show("tacticalReplayPage");
+  }
+  async function loadTacticalReplayRound(number){
+    const n=Number(number);$("tacticalReplayRound").value=String(n);
+    const summary=$("tacticalReplayRoundSummary");summary.innerHTML='<div><span class="muted">Round</span><strong>'+n+'/24</strong></div><div><span class="muted">Rastreamento</span><strong>—</strong></div><div><span class="muted">Mortes</span><strong>—</strong></div>';
+    let data=tacticalReplayRoundData[n]||{};
+    try{const snap=await getDoc(doc(db,"scrims",activeVodId,"tacticalReplayRounds",String(n)));if(snap.exists())data={...data,...snap.data()};tacticalReplayRoundData[n]=data}catch(e){console.warn("Não foi possível carregar correções do round:",e)}
+    $("trSide").value=data.side||"";$("trEconomy").value=data.economy||"";$("trResult").value=data.result||"";$("trSpike").value=data.spike||"";$("trEvents").value=data.events||"";
+    const wrap=$("tacticalReplayPlayers");wrap.innerHTML="";
+    for(let i=0;i<5;i++){const member=tacticalReplayMembers[i]||{uid:"player-"+(i+1),nickname:"Jogadora "+(i+1)};const p=(data.players||[]).find(x=>x.uid===member.uid)||{};const card=document.createElement("div");card.className="round-card";const title=document.createElement("strong");title.textContent=member.nickname||member.name||("Jogadora "+(i+1));card.append(title);
+      const grid=document.createElement("div");grid.className="form-grid";grid.style.marginTop="8px";
+      const makeField=(label,key,val,type="number")=>{const box=document.createElement("div");box.className="field";const l=document.createElement("label");l.textContent=label;const input=document.createElement("input");input.type=type;input.dataset.playerUid=member.uid;input.dataset.positionKey=key;input.value=val??"";if(type==="number"){input.min="0";input.max="100";input.placeholder="0–100"}box.append(l,input);return box};
+      grid.append(makeField("Posição X (%)","x",p.x),makeField("Posição Y (%)","y",p.y));card.append(grid);
+      const dead=document.createElement("label");dead.style.cssText="display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--muted);font-size:12px";const check=document.createElement("input");check.type="checkbox";check.style.width="auto";check.dataset.playerUid=member.uid;check.dataset.positionKey="dead";check.checked=!!p.dead;dead.append(check,document.createTextNode("Morreu neste round (mostrar X)"));card.append(dead);wrap.append(card)
+    }
+    $("tacticalReplaySaveStatus").textContent=data.updatedAt?"Correções salvas anteriormente.":"Nenhuma correção salva neste round.";
+  }
+  $("tacticalReplayRound").addEventListener("change",e=>loadTacticalReplayRound(e.target.value));
+  $("openTacticalReplayBtn").addEventListener("click",openTacticalReplay);
+  $("tacticalReplayBack").addEventListener("click",()=>show("vodNotesPage"));
+  $("saveTacticalReplayRound").addEventListener("click",async()=>{
+    if(!activeVodId)return notice("Nenhum VOD selecionado.");
+    if(!isCoach&&!isIgl&&!isAnalyst)return notice("Seu perfil não pode corrigir a análise.");
+    const n=Number($("tacticalReplayRound").value),players=[];
+    for(const member of tacticalReplayMembers){const inputs=[...$("tacticalReplayPlayers").querySelectorAll("[data-player-uid='"+member.uid+"']")];const get=k=>inputs.find(x=>x.dataset.positionKey===k);const x=get("x")?.value??"",y=get("y")?.value??"";if((x!==""&&(Number(x)<0||Number(x)>100))||(y!==""&&(Number(y)<0||Number(y)>100)))return notice("As posições X e Y devem ficar entre 0 e 100.");players.push({uid:member.uid,name:member.nickname||member.name||"Jogadora",x:x===""?null:Number(x),y:y===""?null:Number(y),dead:!!get("dead")?.checked})}
+    const payload={round:n,side:$("trSide").value,economy:$("trEconomy").value,result:$("trResult").value,spike:$("trSpike").value,events:$("trEvents").value.trim(),players,correctedBy:currentUser.uid,updatedAt:serverTimestamp()};
+    const button=$("saveTacticalReplayRound");button.disabled=true;
+    try{await setDoc(doc(db,"scrims",activeVodId,"tacticalReplayRounds",String(n)),payload,{merge:true});tacticalReplayRoundData[n]=payload;$("tacticalReplaySaveStatus").textContent="Correções salvas.";notice("Correções do round "+n+" salvas!")}catch(e){console.error("Erro ao salvar Tactical Replay:",e);notice("Não foi possível salvar. Confira as regras do Firestore para scrims/{id}/tacticalReplayRounds.")}finally{button.disabled=false}
+  });
+
+  window.addEventListener("popstate",e=>{const requested=e.state?.section;const target=currentUser?(appSections.includes(requested)&&requested!=="loginPage"?requested:"home"):"loginPage";show(target,false);if(target==="playersPage")loadPlayers(false);if(target==="scrimsPage")loadScrims(false);if(target==="vodNotesPage"&&activeVod)loadVodNotes();if(target==="adminPage"&&isCoach)refreshMembers()});
+  function backTo(fallback){show(currentUser?fallback:"loginPage")}
+  let mapArtwork={};
+  async function loadMapArtwork(){try{const response=await fetch("https://valorant-api.com/v1/maps");if(!response.ok)throw new Error("Map assets unavailable");const payload=await response.json();for(const m of maps){const item=payload.data?.find(x=>x.displayName?.toLowerCase()===m.toLowerCase());if(item)mapArtwork[m]=item.splash||item.listViewIcon||item.displayIcon||""}}catch(e){console.warn("Map artwork unavailable:",e)}renderMaps()}
+  function renderMaps(){const grid=$("mapGrid");grid.innerHTML="";maps.forEach((m,i)=>{const card=document.createElement("button");card.className="map-card";card.dataset.map=m;if(mapArtwork[m]){const img=document.createElement("img");img.className="map-card-bg";img.src=mapArtwork[m];img.alt="Arte oficial do mapa "+m;img.loading="lazy";img.onerror=()=>{img.remove();const fallback=document.createElement("span");fallback.className="map-card-fallback";card.prepend(fallback)};card.append(img)}else{const fallback=document.createElement("span");fallback.className="map-card-fallback";card.append(fallback)}const info=document.createElement("div");info.className="map-card-info";const no=document.createElement("div");no.className="map-no";no.textContent="MAPA "+String(i+1).padStart(2,"0");const name=document.createElement("div");name.className="map-name";name.textContent=m;const foot=document.createElement("div");foot.className="map-foot";foot.textContent="Abrir central de táticas →";info.append(no,name,foot);card.append(info);card.addEventListener("click",()=>openMap(m));grid.append(card)})}
+  function openMap(map){activeMap=map;$("mapTitle").textContent=map.toUpperCase();$("mapCrumb").textContent=map;$("categoryGrid").innerHTML=categories.map(c=>'<button class="category" data-cat="'+c[0]+'"><strong>'+c[1]+'</strong><span>'+c[2]+'</span></button>').join("");document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>openCategory(b.dataset.cat)));show("mapPage");loadMapVods(map)}
+  async function loadMapVods(map){
+    const list=$("mapVodsList");list.innerHTML='<div class="panel muted">Carregando VODs...</div>';
+    try{
+      const snap=await getDocs(collection(db,"scrims"));
+      const rows=snap.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.recordType==="video"&&r.map===map).sort((a,b)=>(b.playedAt||"").localeCompare(a.playedAt||""));
+      if(!rows.length){list.innerHTML='<div class="panel muted">Nenhum VOD cadastrado para '+map+' ainda.</div>';return}
+      list.innerHTML="";
+      const tools=document.createElement("div");tools.className="map-vod-tools";
+      const search=document.createElement("input");search.type="search";search.className="map-vod-search";search.placeholder="Buscar por data ou adversário...";search.setAttribute("aria-label","Buscar VODs por data ou adversário");
+      const count=document.createElement("span");count.className="map-vod-count";count.textContent=rows.length+" vídeo(s)";
+      tools.append(search,count);list.append(tools);
+      const items=document.createElement("div");items.className="map-vod-items";list.append(items);
+      const footer=document.createElement("div");footer.className="map-vod-footer";list.append(footer);
+      let expanded=false;
+      function render(){
+        const q=search.value.trim().toLocaleLowerCase("pt-BR");
+        const filtered=rows.filter(r=>[r.playedAt||"",r.opponent||"",r.title||"",r.composition||""].join(" ").toLocaleLowerCase("pt-BR").includes(q));
+        items.innerHTML="";
+        const visible=(expanded||q)?filtered:filtered.slice(0,5);
+        if(!filtered.length){const empty=document.createElement("div");empty.className="panel muted";empty.textContent="Nenhum VOD encontrado para essa busca.";items.append(empty)}
+        visible.forEach(r=>{
+          const card=document.createElement("article");card.className="map-vod-row";
+          const info=document.createElement("div");info.className="map-vod-info";
+          const title=document.createElement("strong");title.textContent=r.opponent?"vs. "+r.opponent:(r.title||"VOD · "+map);
+          const date=document.createElement("span");date.className="map-vod-date";date.textContent=r.playedAt?new Date(r.playedAt+"T12:00:00").toLocaleDateString("pt-BR"):"Data não informada";
+          info.append(title,date);
+          const link=document.createElement("a");link.href=r.youtubeUrl;link.target="_blank";link.rel="noopener noreferrer";link.className="btn primary";link.textContent="Assistir ↗";
+          const notesBtn=document.createElement("button");notesBtn.type="button";notesBtn.className="btn";notesBtn.textContent="Apontamentos";notesBtn.addEventListener("click",()=>openVodNotes(r));const actions=document.createElement("div");actions.className="actions";actions.append(link,notesBtn);card.append(info,actions);items.append(card);
+        });
+        footer.innerHTML="";
+        if(filtered.length>5){const toggle=document.createElement("button");toggle.type="button";toggle.className="btn map-vod-toggle";toggle.textContent=expanded?"Mostrar menos":"Ver todos os "+filtered.length+" VODs";toggle.addEventListener("click",()=>{expanded=!expanded;render()});footer.append(toggle)}
+        count.textContent=filtered.length+" de "+rows.length+" vídeo(s)";
+      }
+      search.addEventListener("input",()=>{expanded=false;render()});render();
+    }catch(e){console.error("Erro ao carregar VODs do mapa:",e);list.innerHTML='<div class="panel muted">Não foi possível carregar os VODs deste mapa.</div>'}
+  }
+
+  function openVodNotes(vod){activeVod=vod;activeVodId=vod.id;$("vodNotesTitle").textContent=(vod.opponent||vod.title||vod.map||"VOD").toUpperCase();$("vodNotesSubtitle").textContent=(vod.map||"Mapa não informado")+" · "+(vod.playedAt?new Date(vod.playedAt+"T12:00:00").toLocaleDateString("pt-BR"):"Data não informada");$("vodNotesCrumb").textContent=vod.map||"VOD";$("vodNotesVideo").href=vod.youtubeUrl||"#";$("vodNoteEditor").classList.toggle("hidden",!(isCoach||isAnalyst));$("vodNoteForm").reset();show("vodNotesPage");loadVodNotes()}
+  async function loadVodNotes(){if(!activeVodId)return;const list=$("vodNotesList");list.innerHTML='<div class="panel muted">Carregando apontamentos...</div>';try{const snap=await getDocs(collection(db,"scrims",activeVodId,"roundNotes"));const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(Number(a.round)||0)-(Number(b.round)||0));list.innerHTML="";if(!rows.length){list.innerHTML='<div class="panel muted">Ainda não há apontamentos neste VOD.</div>';return}rows.forEach(r=>{const card=document.createElement("article");card.className="tactic";const heading=document.createElement("h4");heading.textContent="ROUND "+String(r.round||"?").padStart(2,"0")+(r.time?" · "+r.time:"");const note=document.createElement("p");note.textContent=r.note||"Sem descrição.";const by=document.createElement("div");by.className="muted";by.style.fontSize="12px";by.textContent="Apontado por "+(r.authorName||"Equipe");card.append(heading,note,by);if(isCoach||isAnalyst){const actions=document.createElement("div");actions.className="actions";actions.style.marginTop="10px";const edit=document.createElement("button");edit.className="btn";edit.textContent="Editar";edit.onclick=async()=>{const round=prompt("Número do round (1 a 24):",String(r.round||1));if(round===null)return;if(!/^([1-9]|1[0-9]|2[0-4])$/.test(round)){notice("Informe um round entre 1 e 24.");return}const time=prompt("Minuto do vídeo (opcional):",r.time||"");if(time===null)return;const text=prompt("Apontamento:",r.note||"");if(text===null||!text.trim())return;try{await updateDoc(doc(db,"scrims",activeVodId,"roundNotes",r.id),{round:Number(round),time:time.trim(),note:text.trim(),updatedAt:serverTimestamp()});notice("Apontamento atualizado.");await loadVodNotes()}catch(e){console.error(e);notice("Não foi possível atualizar o apontamento.")}};const del=document.createElement("button");del.className="btn";del.textContent="Excluir";del.onclick=async()=>{if(!confirm("Excluir este apontamento?"))return;try{await deleteDoc(doc(db,"scrims",activeVodId,"roundNotes",r.id));notice("Apontamento excluído.");await loadVodNotes()}catch(e){console.error(e);notice("Não foi possível excluir o apontamento.")}};actions.append(edit,del);card.append(actions)}list.append(card)})}catch(e){console.error("Erro ao carregar apontamentos:",e);list.innerHTML='<div class="notice">Não foi possível carregar os apontamentos. Confira as regras do Firestore.</div>'}}
+  async function openCategory(id){activeCategory=categories.find(c=>c[0]===id);$("categoryCrumb").textContent=activeCategory[1];$("categoryMap").textContent=activeMap.toUpperCase();$("categoryTitle").textContent=activeCategory[1];$("newTacticBtn").classList.toggle("hidden",!canManageTactics());$("tacticForm").classList.add("hidden");show("categoryPage");await loadTactics()}
+  async function signedFileUrl(path){const {data,error}=await supabase.storage.from("tactical-files").createSignedUrl(path,3600);if(error)throw error;return data.signedUrl}
+  async function removeStoredFiles(paths){const clean=paths.filter(Boolean);if(!clean.length)return;const {error}=await supabase.storage.from("tactical-files").remove(clean);if(error)throw error}
+  async function loadTactics(){const list=$("tacticList");list.innerHTML="";$("emptyTactics").classList.add("hidden");try{const snap=await getDocs(collection(db,"tactics"));const rows=snap.docs.map(d=>({id:d.id,...d.data()})).filter(t=>t.mapId===activeMap&&t.categoryId===activeCategory[0]);rows.sort((a,b)=>(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0));if(!rows.length){$("emptyTactics").classList.remove("hidden");return}for(const t of rows){const el=document.createElement("article");el.className="tactic";const title=document.createElement("h4");title.textContent=t.title||"Tática sem título";const desc=document.createElement("p");desc.textContent=t.description||"Sem descrição.";el.append(title,desc);const links=document.createElement("div");links.className="links";const files=[["Vídeo",t.videoUrl],["Print",t.imagePath?await signedFileUrl(t.imagePath):t.imageUrl],["PDF",t.pdfPath?await signedFileUrl(t.pdfPath):t.pdfUrl]];files.forEach(([label,url])=>{if(url){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="↗ "+label;links.append(a)}});el.append(links);if(canManageTactics()){const controls=document.createElement("div");controls.className="actions";controls.style.marginTop="12px";const edit=document.createElement("button");edit.className="btn";edit.textContent="Editar";edit.onclick=()=>startEditTactic(t);const del=document.createElement("button");del.className="btn";del.textContent="Excluir";del.onclick=()=>deleteTactic(t);controls.append(edit,del);el.append(controls)}list.append(el)}}catch(e){list.innerHTML='<div class="notice">Não foi possível carregar as táticas ou os arquivos. Confira o acesso ativo no Supabase e as regras.</div>';console.error(e)}}
+  function startEditTactic(t){editingTacticId=t.id;editingImagePath=t.imagePath||"";editingPdfPath=t.pdfPath||"";$("tacticForm").querySelector("h3").textContent="Editar tática";$("tacticName").value=t.title||"";$("tacticDescription").value=t.description||"";$("videoUrl").value=t.videoUrl||"";$("imageFile").value="";$("pdfFile").value="";$("uploadStatus").textContent="Se não escolher novos arquivos, os anexos atuais serão mantidos.";$("tacticForm").classList.remove("hidden");$("tacticForm").scrollIntoView({behavior:"smooth",block:"start"})}
+  async function deleteTactic(t){if(!confirm("Excluir a tática \""+(t.title||"sem título")+"\" e seus arquivos anexados?"))return;try{await removeStoredFiles([t.imagePath,t.pdfPath]);await deleteDoc(doc(db,"tactics",t.id));notice("Tática excluída.");await loadTactics()}catch(e){console.error(e);notice("Não foi possível excluir. Confira as permissões de arquivos e Firestore.")}}
+  function openLogin(){$("loginError").classList.add("hidden");$("loginDialog").showModal()}
+  $("loginBtn").addEventListener("click",openLogin);$("closeLogin").addEventListener("click",()=>$("loginDialog").close());$("logoutBtn").addEventListener("click",async()=>{await signOut(auth);show("loginPage")});
+  $("loginForm").addEventListener("submit",async e=>{e.preventDefault();try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);$("loginDialog").close()}catch(err){$("loginError").textContent="Não foi possível entrar. Confira e-mail e senha."; $("loginError").classList.remove("hidden")}});
+  async function syncTeamAccess(){if(!isCoach)return;const snap=await getDocs(collection(db,"users"));const rows=[{firebase_uid:COACH_UID,active:true},...snap.docs.filter(d=>d.id!==COACH_UID).map(d=>({firebase_uid:d.id,active:d.data().active===true}))];const {error}=await supabase.from("team_access").upsert(rows,{onConflict:"firebase_uid"});if(error)throw error}
+  onAuthStateChanged(auth,async user=>{show("loginPage",false);currentUser=user;isCoach=!!user&&user.uid===COACH_UID;isIgl=false;isAnalyst=false;currentRole=isCoach?"coach":"player";if(user){try{await user.getIdToken(true);if(!isCoach){const member=await getDoc(doc(db,"users",user.uid));if(!member.exists()||member.data().active!==true){await signOut(auth);currentUser=null;show("loginPage");notice("Acesso ainda não liberado. Peça à coach para ativar seu cadastro.");return}currentRole=member.data().role||"player";isIgl=currentRole==="igl";isAnalyst=currentRole==="analyst"}if(isCoach){try{await setDoc(doc(db,"users",COACH_UID),{name:"NathyKimura",nickname:"NathyKimura",role:"coach",active:true},{merge:true})}catch(profileError){console.error("Falha ao salvar perfil da Coach no Firestore:",profileError);notice("Falha no perfil da Coach (Firestore): "+(profileError?.code||profileError?.message||"erro desconhecido"))}try{await syncTeamAccess()}catch(syncError){console.error("Falha ao sincronizar acessos da Coach no Supabase:",syncError);notice("Falha na sincronização de arquivos (Supabase): "+(syncError?.code||syncError?.message||"erro desconhecido"))}}}catch(e){await signOut(auth);currentUser=null;notice("Não foi possível validar seu acesso. Confira as regras do Firestore e do Supabase.");return}}
+    show(currentUser?"home":"loginPage",false);history.replaceState({section:currentUser?"home":"loginPage"},"",currentUser?"#home":"#loginPage");$("loginBtn").classList.add("hidden");$("logoutBtn").classList.toggle("hidden",!currentUser);$("who").textContent=currentUser?(isCoach?"COACH":isIgl?"IGL":isAnalyst?"ANALISTA":"JOGADORA"):"";$("manageTeamBtn").classList.toggle("hidden",!isCoach);if(activeCategory&&currentUser)await loadTactics()});
+  async function loadAdmin(){show("adminPage");await refreshMembers()}
+  async function refreshMembers(){const wrap=$("memberList");wrap.textContent="Carregando...";try{const snap=await getDocs(collection(db,"users"));const docs=snap.docs.filter(d=>d.id!==COACH_UID);if(!docs.length){wrap.textContent="Nenhuma jogadora cadastrada ainda."}else{wrap.innerHTML="";docs.forEach(d=>{const data=d.data(),row=document.createElement("div");row.className="member-row";const info=document.createElement("div");info.innerHTML="<strong></strong><div class='muted' style='font-size:11px'></div>";info.querySelector("strong").textContent=(data.name||"Integrante")+" · "+(data.role==="igl"?"IGL":data.role==="analyst"?"Analista":"Jogadora");info.querySelector("div").textContent=d.id;const status=document.createElement("span");status.className="pill "+(data.active?"":"off");status.textContent=data.active?"Ativa":"Bloqueada";const controls=document.createElement("div");controls.className="actions";const btn=document.createElement("button");btn.className="btn";btn.textContent=data.active?"Bloquear":"Reativar";btn.onclick=async()=>{try{await updateDoc(doc(db,"users",d.id),{active:!data.active});const {error}=await supabase.from("team_access").upsert({firebase_uid:d.id,active:!data.active},{onConflict:"firebase_uid"});if(error)throw error;notice(data.active?"Acesso bloqueado.":"Acesso reativado.");await refreshMembers()}catch(e){notice("Não foi possível alterar o acesso.");console.error(e)}};const remove=document.createElement("button");remove.className="btn";remove.textContent="Remover acesso";remove.onclick=async()=>{if(!confirm("Remover "+(data.name||"esta integrante")+" do Akari GC? Ela perderá o acesso aos mapas e arquivos. A conta de autenticação continuará cadastrada no Firebase."))return;try{const {error}=await supabase.from("team_access").upsert({firebase_uid:d.id,active:false},{onConflict:"firebase_uid"});if(error)throw error;await deleteDoc(doc(db,"users",d.id));notice("Acesso removido do Akari GC.");await refreshMembers()}catch(e){notice("Não foi possível remover o acesso.");console.error(e)}};controls.append(btn,remove);row.append(info,status,controls);wrap.append(row)})}await syncTeamAccess()}catch(e){wrap.textContent="Erro ao carregar/sincronizar integrantes.";console.error(e)}}
+  $("memberForm").addEventListener("submit",async e=>{e.preventDefault();try{const uid=$("memberUid").value.trim();if(uid===COACH_UID)throw new Error("Esse UID pertence à coach.");const role=$("memberRole").value;await setDoc(doc(db,"users",uid),{name:$("memberName").value.trim(),active:true,role,createdAt:serverTimestamp()});const {error}=await supabase.from("team_access").upsert({firebase_uid:uid,active:true},{onConflict:"firebase_uid"});if(error)throw error;$("memberForm").reset();notice("Acesso da integrante cadastrado!");await refreshMembers()}catch(err){notice("Não foi possível cadastrar/sincronizar. Confira o UID e as regras.");console.error(err)}});
+  $("newTacticBtn").addEventListener("click",()=>{editingTacticId=null;editingImagePath="";editingPdfPath="";$("tacticForm").reset();$("tacticForm").querySelector("h3").textContent="Cadastrar tática";$("uploadStatus").textContent="Arquivos: até 10 MB cada. Formatos aceitos: imagens e PDF.";$("tacticForm").classList.remove("hidden")});
+  $("cancelTactic").addEventListener("click",()=>{$("tacticForm").classList.add("hidden");editingTacticId=null;editingImagePath="";editingPdfPath=""});
+  async function uploadFile(file,label){const safeName=name=>name.replace(/[^a-zA-Z0-9._-]/g,"_");const path="tactics/"+currentUser.uid+"/"+Date.now()+"_"+label.toLowerCase()+"_"+safeName(file.name);const {error}=await supabase.storage.from("tactical-files").upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;return path}
+  $("tacticForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(!canManageTactics())return notice("Seu perfil não pode editar táticas.");
+    const submit=$("tacticForm").querySelector('button[type="submit"]');
+    const imageFile=$("imageFile").files[0],pdfFile=$("pdfFile").files[0];
+    const validImage=f=>!f||(f.type.startsWith("image/")&&f.size<=10*1024*1024);
+    if(!validImage(imageFile)){notice("A imagem precisa ser válida e ter até 10 MB.");return}
+    if(pdfFile&&(pdfFile.type!=="application/pdf"||pdfFile.size>10*1024*1024)){notice("O PDF precisa ter até 10 MB.");return}
+    submit.disabled=true;
+    try{
+      let imagePath=editingImagePath,pdfPath=editingPdfPath;
+      if(imageFile){$("uploadStatus").textContent="Enviando imagem...";imagePath=await uploadFile(imageFile,"image");}
+      if(pdfFile){$("uploadStatus").textContent="Enviando PDF...";pdfPath=await uploadFile(pdfFile,"pdf");}
+      $("uploadStatus").textContent="Salvando dados da tática...";
+      const payload={mapId:activeMap,categoryId:activeCategory[0],title:$("tacticName").value.trim(),description:$("tacticDescription").value.trim(),videoUrl:$("videoUrl").value.trim(),imagePath,pdfPath,imageUrl:"",pdfUrl:"",updatedAt:serverTimestamp()};
+      if(editingTacticId){await updateDoc(doc(db,"tactics",editingTacticId),payload);const oldPaths=[];if(imageFile&&editingImagePath)oldPaths.push(editingImagePath);if(pdfFile&&editingPdfPath)oldPaths.push(editingPdfPath);if(oldPaths.length)await removeStoredFiles(oldPaths);notice("Tática atualizada!");}
+      else{await addDoc(collection(db,"tactics"),{...payload,createdAt:serverTimestamp(),createdBy:currentUser.uid});notice("Tática e arquivos salvos!");}
+      $("tacticForm").reset();$("tacticForm").classList.add("hidden");$("tacticForm").querySelector("h3").textContent="Cadastrar tática";$("uploadStatus").textContent="Arquivos: até 10 MB cada. Formatos aceitos: imagens e PDF.";editingTacticId=null;editingImagePath="";editingPdfPath="";await loadTactics();
+    }catch(err){console.error("Erro ao salvar tática/arquivo:",err);const detail=err?.message||err?.code||"erro desconhecido";$("uploadStatus").textContent="Falha no envio: "+detail;notice("Não foi possível salvar. Confira as permissões e o bucket do Supabase.");}
+    finally{submit.disabled=false}
+  });
+
+  const scrimIssueOptions=["Entrada desorganizada","Falta de trade","Pouco controle de mapa","Rotação atrasada","Retake desorganizado","Pós-plant confuso","Uso de utilitários","Comunicação","Posicionamento","Economia","Outro"];
+  const roundTypes=["Pistol","Eco","Anti-eco","Full Buy"];
+  function roundSide(index,firstSide){return index<12?firstSide:(firstSide==="Ataque"?"Defesa":"Ataque")}
+  function renderRoundInputs(){
+    const wrap=$("scrimRounds");wrap.innerHTML="";
+    for(let i=0;i<24;i++){
+      const card=document.createElement("div");card.className="round-card";
+      const head=document.createElement("div");head.className="round-head";
+      const title=document.createElement("strong");title.textContent="ROUND "+String(i+1).padStart(2,"0");
+      const side=document.createElement("span");side.className="round-meta";side.dataset.roundSide=String(i);side.textContent=roundSide(i,$("scrimFirstSide").value);
+      head.append(title,side);
+      const typeLabel=document.createElement("label");typeLabel.textContent="Tipo de compra";
+      const type=document.createElement("select");type.className="round-type";type.required=true;
+      type.innerHTML='<option value="">Tipo de compra</option>'+roundTypes.map(t=>'<option value="'+t+'">'+t+'</option>').join("");
+      const resultLabel=document.createElement("label");resultLabel.textContent="Resultado do nosso time";
+      const result=document.createElement("select");result.className="round-result";result.required=true;
+      result.innerHTML='<option value="">Selecione</option><option value="win">Vitória</option><option value="loss">Derrota</option>';
+      const noteLabel=document.createElement("label");noteLabel.textContent="Comentário da Coach";
+      const note=document.createElement("textarea");note.className="round-note";note.maxLength=700;note.placeholder="O que aconteceu neste round? O que podemos corrigir?";
+      const importantLabel=document.createElement("label");importantLabel.className="round-important";const important=document.createElement("input");important.type="checkbox";important.className="round-important-check";const importantText=document.createElement("span");importantText.textContent="★ ROUND IMPORTANTE";importantLabel.append(important,importantText);
+      card.append(head,typeLabel,type,resultLabel,result,noteLabel,note,importantLabel);wrap.append(card);
+    }
+    $("scrimFirstSide").onchange=()=>document.querySelectorAll("[data-round-side]").forEach((el,i)=>el.textContent=roundSide(i,$("scrimFirstSide").value));
+  }
+  function getRoundData(){
+    const cards=[...$("scrimRounds").querySelectorAll(".round-card")];
+    const first=$("scrimFirstSide").value;
+    return cards.map((card,i)=>({number:i+1,side:roundSide(i,first),type:card.querySelector(".round-type").value,result:card.querySelector(".round-result").value,comment:card.querySelector(".round-note").value.trim(),important:card.querySelector(".round-important-check").checked}));
+  }
+  function summarizeRounds(rounds){
+    const summary={attackWon:0,attackLost:0,defenseWon:0,defenseLost:0,byType:{},bySideType:{Ataque:{},Defesa:{}}};
+    roundTypes.forEach(t=>{summary.byType[t]={won:0,lost:0};summary.bySideType.Ataque[t]={won:0,lost:0};summary.bySideType.Defesa[t]={won:0,lost:0}});
+    rounds.forEach(r=>{
+      const won=r.result==="win",side=r.side==="Ataque"?"attack":"defense";
+      summary[side+(won?"Won":"Lost")]++;
+      summary.byType[r.type][won?"won":"lost"]++;
+      if(summary.bySideType[r.side]?.[r.type])summary.bySideType[r.side][r.type][won?"won":"lost"]++;
+    });
+    return summary;
+  }
+  function buildRoundChart(summary){
+    const wrap=document.createElement("div");wrap.className="round-chart";
+    const heading=document.createElement("h4");heading.textContent="Desempenho por lado e tipo de compra";wrap.append(heading);
+    ["Ataque","Defesa"].forEach(side=>{
+      const sideTitle=document.createElement("div");sideTitle.className="round-chart-side";sideTitle.textContent=side;wrap.append(sideTitle);
+      roundTypes.forEach(type=>{
+        const data=summary.bySideType?.[side]?.[type]||{won:0,lost:0},total=data.won+data.lost;
+        const row=document.createElement("div");row.className="round-chart-row";
+        const label=document.createElement("div");label.className="round-chart-label";label.textContent=type;
+        const values=document.createElement("div");values.className="round-chart-values";values.textContent=data.won+"V / "+data.lost+"D";
+        const bar=document.createElement("div");bar.className="round-chart-bar";
+        if(total){
+          const wins=document.createElement("div");wins.className="round-chart-wins";wins.style.width=(data.won/total*100)+"%";
+          const losses=document.createElement("div");losses.className="round-chart-losses";losses.style.width=(data.lost/total*100)+"%";
+          bar.append(wins,losses);
+        }else{bar.classList.add("round-chart-empty")}
+        row.append(label,values,bar);wrap.append(row);
+      });
+    });
+    const legend=document.createElement("div");legend.className="round-chart-legend";
+    const winKey=document.createElement("span");winKey.textContent="Vitórias";
+    const lossKey=document.createElement("span");lossKey.textContent="Derrotas";
+    const winDot=document.createElement("i");winDot.className="round-chart-wins";
+    const lossDot=document.createElement("i");lossDot.className="round-chart-losses";
+    legend.append(winDot,winKey,lossDot,lossKey);wrap.append(legend);
+    return wrap;
+  }
+  let scrimMembers=[];
+  function renderScrimFormOptions(){
+    $("scrimMap").innerHTML='<option value="">Selecione o mapa</option>'+maps.map(m=>'<option value="'+m+'">'+m+'</option>').join("");
+    renderRoundInputs();
+    $("scrimIssues").innerHTML=scrimIssueOptions.map((v,i)=>'<label style="display:flex;gap:7px;align-items:center;color:var(--white);font-size:13px"><input type="checkbox" value="'+v+'" style="width:auto"> '+v+'</label>').join("");
+  }
+  async function loadScrimMembers(){
+    const snap=await getDocs(query(collection(db,"users"),where("active","==",true)));
+     scrimMembers=[{uid:COACH_UID,name:"Coach",role:"coach"},...snap.docs.map(d=>({uid:d.id,name:d.data().name||d.data().displayName||d.data().email||"Integrante",role:d.data().role||"player",active:true}))];
+    $("scrimLineup").innerHTML="";
+    scrimMembers.forEach(m=>{const label=document.createElement("label");label.style.cssText="display:flex;gap:8px;align-items:center;padding:5px";const input=document.createElement("input");input.type="checkbox";input.className="lineupMember";input.value=m.uid;input.style.width="auto";const name=document.createElement("span");name.textContent=m.name+(m.role==="igl"?" · IGL":"");label.append(input,name);$("scrimLineup").append(label)});
+    document.querySelectorAll(".lineupMember").forEach(c=>c.addEventListener("change",()=>{
+      const selected=[...document.querySelectorAll(".lineupMember:checked")];
+      if(selected.length>5)c.checked=false;
+      $("lineupCount").textContent=document.querySelectorAll(".lineupMember:checked").length+" de 5 selecionadas";
+    }));
+  }
+  async function loadScrims(navigate=true){
+    if(navigate)show("scrimsPage");
+    $("newScrimBtn").classList.toggle("hidden",!(isCoach||isAnalyst));$("newScrimBtn").textContent=isAnalyst?"+ Cadastrar VOD":"+ Registrar scrim";
+    $("newAgendaBtn").classList.toggle("hidden",!(isCoach||isIgl));
+    $("scrimForm").classList.add("hidden");
+    $("scrimList").innerHTML='<div class="panel muted">Carregando histórico...</div>';
+    try{
+      const snap=await getDocs(collection(db,"scrims"));
+      const allRows=snap.docs.map(d=>({id:d.id,...d.data()}));renderAgenda(allRows.filter(r=>r.recordType==="schedule"));const rows=allRows.filter(r=>r.recordType!=="schedule"&&r.recordType!=="video").sort((a,b)=>(b.playedAt||"").localeCompare(a.playedAt||""));
+      if(!rows.length){$("scrimList").innerHTML='<div class="panel muted">Nenhuma scrim registrada ainda. Quando a primeira análise for cadastrada, ela aparecerá aqui.</div>';return}
+      $("scrimList").innerHTML="";
+      rows.forEach(r=>{
+        const summary=r.rounds?.length? summarizeRounds(r.rounds):{attackWon:Number(r.attackWon||0),attackLost:Number(r.attackLost||0),defenseWon:Number(r.defenseWon||0),defenseLost:Number(r.defenseLost||0)};
+        const aw=summary.attackWon,al=summary.attackLost,dw=summary.defenseWon,dl=summary.defenseLost;
+        const card=document.createElement("article");card.className="tactic";
+        const title=document.createElement("h4");title.textContent=r.recordType==="video"?"VÍDEO DA SCRIM":"SCRIM · "+(r.map||"Mapa")+(r.opponent?" × "+r.opponent:"");
+        const meta=document.createElement("div");meta.className="muted";meta.textContent=(r.playedAt||"Data não informada")+(r.recordType==="video"?" · Link salvo sem análise":" · "+(r.lineup||[]).map(x=>x.name).join(", "));
+        card.append(title,meta);
+        if(r.recordType==="video"){const note=document.createElement("p");note.textContent="Registro simples para compartilhar o VOD com a equipe, sem análise de rounds.";card.append(note)}
+        else{
+          const score=document.createElement("p");score.textContent="ATAQUE  "+aw+"–"+al+"  |  DEFESA  "+dw+"–"+dl+"  |  TOTAL  "+(aw+dw)+"–"+(al+dl);
+          const issues=document.createElement("p");issues.textContent="Pontos observados: "+((r.issues||[]).join(", ")||"Nenhum problema categorizado");
+          const notes=document.createElement("p");notes.textContent=r.notes||"Sem anotações.";
+          const next=document.createElement("p");next.textContent="Próximo treino: "+(r.nextFocus||"Não definido.");
+          card.append(score,issues,notes,next);
+          if(r.rounds?.length)card.append(buildRoundChart(summary));
+        }
+        if(r.youtubeUrl){
+          try{
+            const videoUrl=new URL(r.youtubeUrl);
+            if(["youtube.com","www.youtube.com","m.youtube.com","youtu.be","www.youtu.be"].includes(videoUrl.hostname)){
+              const videoLink=document.createElement("a");videoLink.href=videoUrl.href;videoLink.target="_blank";videoLink.rel="noopener noreferrer";videoLink.textContent="▶ Assistir vídeo da scrim no YouTube";videoLink.className="btn";card.append(videoLink);
+            }
+          }catch(e){console.warn("Link do YouTube inválido no registro",r.id)}
+        }
+        if(r.rounds?.length){const importantRounds=r.rounds.filter(rd=>rd.important);if(importantRounds.length){const importantInfo=document.createElement("p");importantInfo.textContent="★ Rounds importantes: "+importantRounds.map(rd=>rd.number).join(", ");importantInfo.style.color="#ffd98a";card.append(importantInfo)}const details=document.createElement("details");const summaryTitle=document.createElement("summary");summaryTitle.textContent="Ver os 24 rounds";details.append(summaryTitle);r.rounds.forEach(rd=>{const line=document.createElement("p");line.textContent=(rd.important?"★ ROUND IMPORTANTE · ":"")+"Round "+rd.number+" · "+rd.side+" · "+rd.type+" · "+(rd.result==="win"?"Vitória":"Derrota")+(rd.comment?" — "+rd.comment:"");if(rd.important)line.style.color="#ffd98a";details.append(line)});card.append(details)}
+        if(isCoach){const del=document.createElement("button");del.className="btn";del.textContent="Excluir registro";del.onclick=async()=>{if(!confirm(r.recordType==="video"?"Excluir este link da scrim?":"Excluir esta análise de scrim?"))return;try{await deleteDoc(doc(db,"scrims",r.id));notice("Análise excluída.");await loadScrims()}catch(e){console.error(e);notice("Não foi possível excluir a análise.")}};card.append(del)}
+        $("scrimList").append(card);
+      });
+    }catch(e){console.error("Erro ao carregar scrims:",e);$("scrimList").innerHTML='<div class="notice">Não foi possível carregar as scrims. Verifique as regras do Firestore.</div>'}
+  }
+  let agendaWeekOffset=0,agendaView="week",agendaRecords=[];
+  const agendaPad=n=>String(n).padStart(2,"0");
+  const agendaDateKey=d=>d.getFullYear()+"-"+agendaPad(d.getMonth()+1)+"-"+agendaPad(d.getDate());
+  const agendaMonday=d=>{const x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+  const agendaFmt=d=>d.toLocaleDateString("pt-BR",{day:"numeric",month:"short"}).replace(" de "," ");
+  function renderAgenda(items=agendaRecords){agendaRecords=items;const base=agendaMonday(new Date());base.setDate(base.getDate()+agendaWeekOffset*7);const end=new Date(base);end.setDate(end.getDate()+6);$("agendaRange").textContent=agendaFmt(base)+" – "+agendaFmt(end);$("agendaWeekBtn").classList.toggle("active",agendaView==="week");$("agendaDayBtn").classList.toggle("active",agendaView==="day");const dates=Array.from({length:7},(_,i)=>{const d=new Date(base);d.setDate(d.getDate()+i);return d});const visible=agendaView==="week"?dates:[dates[(new Date().getDay()+6)%7]];const cal=$("agendaCalendar");cal.classList.toggle("day-mode",agendaView==="day");cal.style.gridTemplateColumns=agendaView==="day"?"48px minmax(220px,1fr)":"48px repeat(7,minmax(100px,1fr))";cal.innerHTML="";const corner=document.createElement("div");corner.className="agenda-time-head";cal.append(corner);visible.forEach(d=>{const h=document.createElement("div");h.className="agenda-day-head";h.innerHTML=d.toLocaleDateString("pt-BR",{weekday:"short"})+"<strong>"+d.toLocaleDateString("pt-BR",{day:"numeric",month:"short"})+"</strong>";cal.append(h)});const axis=document.createElement("div");axis.className="agenda-time-axis";for(let hour=18;hour<21;hour++){const l=document.createElement("div");l.className="agenda-time-label";l.textContent=agendaPad(hour)+":00";axis.append(l)}cal.append(axis);visible.forEach(day=>{const key=agendaDateKey(day);const col=document.createElement("div");col.className="agenda-day-column";if(isCoach||isIgl){col.title="Clique em um horário vazio para adicionar uma atividade";col.style.cursor="crosshair";col.onclick=e=>{if(e.target.closest(".agenda-event"))return;const rect=col.getBoundingClientRect();const minuteOffset=Math.max(0,Math.min(179,Math.floor((e.clientY-rect.top)/54*60)));const rounded=Math.floor(minuteOffset/30)*30;const mins=18*60+rounded;openAgendaForm(key,agendaPad(Math.floor(mins/60))+":"+agendaPad(mins%60))}}const dayItems=agendaRecords.filter(r=>r.date===key&&r.status!=="Cancelada");dayItems.forEach(r=>{const [hh,mm]=String(r.startTime||"19:00").split(":").map(Number);const start=hh*60+(mm||0),duration=Number(r.duration||90),top=(start-1080)/60*54,height=Math.max(24,duration/60*54-4);const ev=document.createElement("button");ev.type="button";ev.className="agenda-event";ev.style.top=top+"px";ev.style.height=height+"px";const palette={"Scrim":["#c45b75","#472633"],"Tático":["#8b72d8","#30264c"],"Treino coletivo":["#4c91d8","#1d2b46"],"Análise de VOD":["#c99b43","#40321d"],"Reunião":["#2caa88","#193b32"],"Outro":["#858b98","#30343d"]};const colors=palette[r.activityType||"Scrim"]||palette.Outro;ev.style.borderLeftColor=colors[0];ev.style.background=colors[1];const title=document.createElement("strong");title.textContent=(r.activityType||"Scrim")+(r.opponent?" · "+r.opponent:"");const meta=document.createElement("small");meta.textContent=(r.startTime||"19:00")+" · "+(r.map||"Sem mapa")+(r.status==="Confirmada"?" · Confirmada":"");ev.append(title,meta);ev.title=(r.notes||"Sem observações")+" | Clique para ver detalhes";ev.onclick=()=>{if(isCoach||isIgl)openAgendaForm(r.date,r.startTime||"19:00",r.activityType||"Scrim",r);else alert([r.activityType||"Scrim",r.opponent||"Sem identificação",r.date,r.startTime+" ("+duration+" min)","Mapa: "+(r.map||"A definir"),"Status: "+r.status,r.notes||"Sem observações"].join("\n"))};if(isCoach||isIgl){ev.oncontextmenu=async e=>{e.preventDefault();if(!confirm("Excluir este agendamento?"))return;try{await deleteDoc(doc(db,"scrims",r.id));notice("Agendamento excluído.");await loadScrims(false)}catch(err){console.error(err);notice("Não foi possível excluir o agendamento.")}}}col.append(ev)});cal.append(col)});$("agendaEmpty").classList.toggle("hidden",agendaRecords.filter(r=>visible.some(d=>agendaDateKey(d)===r.date)&&r.status!=="Cancelada").length>0);$("agendaCalendarScroll").style.overflowX=agendaView==="week"?"auto":"visible"}
+  $("agendaPrev").onclick=()=>{agendaWeekOffset--;renderAgenda()};$("agendaNext").onclick=()=>{agendaWeekOffset++;renderAgenda()};$("agendaToday").onclick=()=>{agendaWeekOffset=0;agendaView="week";renderAgenda()};$("agendaWeekBtn").onclick=()=>{agendaView="week";renderAgenda()};$("agendaDayBtn").onclick=()=>{agendaView="day";renderAgenda()};
+  function openAgendaForm(date=agendaDateKey(new Date()),time="19:00",type="Scrim",record=null){$("agendaFormElement").reset();editingAgendaId=record?.id||null;$("agendaDate").value=record?.date||date;$("agendaStart").value=record?.startTime||time;$("agendaDuration").value=String(record?.duration||90);$("agendaType").value=record?.activityType||type;$("agendaOpponent").value=record?.opponent||"";$("agendaMap").value=record?.map||"";$("agendaStatus").value=record?.status||"Agendada";$("agendaNotes").value=record?.notes||"";$("agendaFormTitle").textContent=editingAgendaId?"Editar atividade":"Agendar atividade";$("saveAgenda").textContent=editingAgendaId?"Salvar alterações":"Salvar agendamento";$("agendaFormError").classList.add("hidden");$("agendaForm").classList.remove("hidden");$("agendaForm").scrollIntoView({behavior:"smooth",block:"center"})}
+  $("newAgendaBtn").onclick=()=>openAgendaForm();
+  $("cancelAgenda").onclick=()=> $("agendaForm").classList.add("hidden");
+  $("agendaFormElement").onsubmit=async e=>{e.preventDefault();if(!(isCoach||isIgl))return notice("Somente a Coach ou a IGL pode gerenciar a agenda.");const btn=$("saveAgenda");btn.disabled=true;$("agendaFormError").classList.add("hidden");try{const start=$("agendaStart").value,duration=Number($("agendaDuration").value),startMinutes=Number(start.slice(0,2))*60+Number(start.slice(3,5));if(!start||startMinutes<1080||startMinutes+duration>1260)throw new Error("A atividade precisa acontecer inteiramente entre 18:00 e 21:00.");const payload={recordType:"schedule",activityType:$("agendaType").value,date:$("agendaDate").value,startTime:start,duration,opponent:$("agendaOpponent").value.trim(),map:$("agendaMap").value,status:$("agendaStatus").value,notes:$("agendaNotes").value.trim(),updatedBy:currentUser.uid,updatedAt:serverTimestamp()};if(editingAgendaId){await updateDoc(doc(db,"scrims",editingAgendaId),payload);notice("Agendamento atualizado!")}else{await addDoc(collection(db,"scrims"),{...payload,createdBy:currentUser.uid,createdAt:serverTimestamp()});notice("Atividade agendada!")}editingAgendaId=null;$("saveAgenda").textContent="Salvar agendamento";$("agendaForm").classList.add("hidden");$("agendaFormElement").reset();await loadScrims(false)}catch(err){console.error("Erro ao salvar atividade na agenda:",err);$("agendaFormError").textContent=err&&err.code==="permission-denied"?"O Firebase recusou a gravação (permission-denied). A regra da coleção scrims não autorizou este cadastro.":"Não foi possível salvar ("+(err&&err.code||"sem-código")+"): "+(err&&err.message||"erro desconhecido");$("agendaFormError").classList.remove("hidden")}finally{btn.disabled=false}};
+  maps.forEach(m=>{const o=document.createElement("option");o.value=m;o.textContent=m;$("agendaMap").append(o)});
+  const scrimDraftKey=()=> "akari_gc_scrim_draft_"+(currentUser?.uid||"unknown");
+  function readScrimDraft(){try{return JSON.parse(localStorage.getItem(scrimDraftKey())||"null")}catch(e){return null}}
+  function updateScrimRecordMode(){$("scrimAnalysisFields").classList.toggle("hidden",$("scrimRecordMode").value==="video");$("scrimAnalysisFields").querySelectorAll("input,select,textarea").forEach(el=>el.disabled=$("scrimRecordMode").value==="video");$("scrimMap").required=true;}
+  $("scrimRecordMode").addEventListener("change",()=>{updateScrimRecordMode();saveScrimDraft()});
+  function saveScrimDraft(){if(!currentUser||$("scrimForm").classList.contains("hidden"))return;try{const ids=["scrimRecordMode","scrimDate","scrimMap","scrimOpponent","scrimComp","scrimYoutube","scrimFirstSide","scrimNotes","scrimNext"],values={};ids.forEach(id=>values[id]=$(id)?.value??"");const data={values,issues:[...$("scrimIssues").querySelectorAll("input:checked")].map(x=>x.value),lineup:[...document.querySelectorAll(".lineupMember:checked")].map(x=>x.value),rounds:getRoundData()};localStorage.setItem(scrimDraftKey(),JSON.stringify(data));if($("scrimDraftStatus"))$("scrimDraftStatus").textContent="Rascunho salvo automaticamente neste dispositivo."}catch(e){console.warn("Falha ao salvar rascunho",e)}}
+  function restoreScrimDraft(){const data=readScrimDraft();if(!data)return false;Object.entries(data.values||{}).forEach(([id,value])=>{if($(id))$(id).value=value});updateScrimRecordMode();const issues=new Set(data.issues||[]);$("scrimIssues").querySelectorAll("input").forEach(x=>x.checked=issues.has(x.value));const lineup=new Set(data.lineup||[]);document.querySelectorAll(".lineupMember").forEach(x=>x.checked=lineup.has(x.value));document.querySelectorAll("[data-round-side]").forEach((el,i)=>el.textContent=roundSide(i,$("scrimFirstSide").value));(data.rounds||[]).forEach((r,i)=>{const card=$("scrimRounds").children[i];if(!card)return;card.querySelector(".round-type").value=r.type||"";card.querySelector(".round-result").value=r.result||"";card.querySelector(".round-note").value=r.comment||"";card.querySelector(".round-important-check").checked=!!r.important});$("lineupCount").textContent=document.querySelectorAll(".lineupMember:checked").length+" de 5 selecionadas";if($("scrimDraftStatus"))$("scrimDraftStatus").textContent="Rascunho recuperado automaticamente.";return true}
+  $("scrimFormElement").addEventListener("input",saveScrimDraft);
+  $("scrimFormElement").addEventListener("change",saveScrimDraft);
+  $("newScrimBtn").addEventListener("click",async()=>{
+    const hasDraft=!isAnalyst&&!!readScrimDraft();
+    $("scrimFormElement").reset();$("scrimFormError").classList.add("hidden");renderRoundInputs();
+    document.querySelectorAll(".lineupMember").forEach(c=>c.checked=false);
+    $("lineupCount").textContent="0 de 5 selecionadas";
+    if(!hasDraft)$("scrimDate").value=new Date().toISOString().slice(0,10);
+    $("scrimForm").classList.remove("hidden");
+    $("scrimForm").querySelector("h3").textContent=isAnalyst?"Cadastrar VOD":"Nova análise de scrim";$("scrimRecordMode").value=isAnalyst?"video":"analysis";$("scrimModeField").classList.toggle("hidden",isAnalyst);$("scrimAnalysisFields").classList.toggle("hidden",isAnalyst);$("saveScrimBtn").textContent=isAnalyst?"Salvar VOD":"Salvar análise";$("discardScrimDraft").classList.toggle("hidden",isAnalyst);$("scrimDraftStatus").classList.toggle("hidden",isAnalyst);
+    try{if(!isAnalyst)await loadScrimMembers();if(hasDraft)restoreScrimDraft();else if(!isAnalyst)saveScrimDraft()}catch(e){console.error(e);notice("Não foi possível carregar a escalação.")};
+    $("scrimForm").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  $("cancelScrim").addEventListener("click",()=>$("scrimForm").classList.add("hidden"));
+  $("discardScrimDraft").addEventListener("click",()=>{if(!confirm("Descartar todo o rascunho desta scrim?"))return;localStorage.removeItem(scrimDraftKey());$("scrimFormElement").reset();renderRoundInputs();$("scrimIssues").querySelectorAll("input").forEach(x=>x.checked=false);document.querySelectorAll(".lineupMember").forEach(x=>x.checked=false);$("lineupCount").textContent="0 de 5 selecionadas";$("scrimDraftStatus").textContent="Rascunho descartado.";});
+  $("scrimFormElement").addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(!isCoach&&!isAnalyst)return notice("Sem permissão para cadastrar este registro.");
+    if(isAnalyst&&$("scrimRecordMode").value!=="video")return notice("O cargo Analista pode cadastrar somente VODs.");
+    const btn=$("saveScrimBtn");$("scrimFormError").classList.add("hidden");
+    if($("scrimRecordMode").value==="video"){
+      btn.disabled=true;
+      try{
+        const link=$("scrimYoutube").value.trim();
+        const map=$("scrimMap").value;
+        if(!map)throw new Error("Selecione o mapa desta scrim.");
+        if(!link)throw new Error("Cole o link do YouTube da scrim.");
+        const parsed=new URL(link);
+        if(!["youtube.com","www.youtube.com","m.youtube.com","youtu.be","www.youtu.be"].includes(parsed.hostname))throw new Error("Cole um link válido do YouTube.");
+        await addDoc(collection(db,"scrims"),{recordType:"video",playedAt:$("scrimDate").value,map,opponent:$("scrimOpponent").value.trim(),title:$("scrimOpponent").value.trim(),youtubeUrl:link,createdBy:currentUser.uid,createdAt:serverTimestamp()});
+        localStorage.removeItem(scrimDraftKey());notice("Link da scrim salvo!");$("scrimForm").classList.add("hidden");await loadScrims();
+      }catch(err){console.error("Erro ao salvar vídeo da scrim:",err);$("scrimFormError").textContent=err?.message||"Não foi possível salvar o link.";$("scrimFormError").classList.remove("hidden")}
+      finally{btn.disabled=false}
+      return;
+    }
+    const lineup=[...document.querySelectorAll(".lineupMember:checked")].map(c=>scrimMembers.find(m=>m.uid===c.value)).filter(Boolean);
+    if(lineup.length!==5){$("scrimFormError").textContent="Selecione exatamente 5 integrantes para a escalação."; $("scrimFormError").classList.remove("hidden");btn.disabled=false;return}
+    const rounds=getRoundData();
+    if(rounds.length!==24||rounds.some(r=>!r.result||!roundTypes.includes(r.type))){$("scrimFormError").textContent="Preencha o tipo de compra e o resultado dos 24 rounds."; $("scrimFormError").classList.remove("hidden");btn.disabled=false;return}
+    const summary=summarizeRounds(rounds);
+    btn.disabled=true;
+    try{
+      const issues=[...$("scrimIssues").querySelectorAll("input:checked")].map(x=>x.value);
+      await addDoc(collection(db,"scrims"),{
+        playedAt:$("scrimDate").value,map:$("scrimMap").value,opponent:$("scrimOpponent").value.trim(),
+        composition:$("scrimComp").value.trim(),youtubeUrl:$("scrimYoutube").value.trim(),lineup:lineup.map(m=>({uid:m.uid,name:m.name,role:m.role})),
+        rounds,attackWon:summary.attackWon,attackLost:summary.attackLost,defenseWon:summary.defenseWon,defenseLost:summary.defenseLost,
+        roundTypeSummary:summary.byType,issues,notes:$("scrimNotes").value.trim(),nextFocus:$("scrimNext").value.trim(),
+        createdBy:currentUser.uid,createdAt:serverTimestamp()
+      });
+      localStorage.removeItem(scrimDraftKey());notice("Scrim registrada!");$("scrimForm").classList.add("hidden");await loadScrims();
+    }catch(err){console.error("Erro ao salvar scrim:",err);const code=err?.code||"erro";const detail=err?.message||"Falha desconhecida";$("scrimFormError").textContent="Falha ao salvar ("+code+"): "+detail;$("scrimFormError").classList.remove("hidden")}
+    finally{btn.disabled=false}
+  });
+  $("vodNoteForm").addEventListener("submit",async e=>{e.preventDefault();if(!isCoach&&!isAnalyst)return notice("Você não tem permissão para adicionar apontamentos.");if(!activeVodId)return;const btn=$("vodNoteForm").querySelector("button[type=submit]");btn.disabled=true;$("vodNoteError").classList.add("hidden");try{const member=isCoach?null:await getDoc(doc(db,"users",currentUser.uid));await addDoc(collection(db,"scrims",activeVodId,"roundNotes"),{round:Number($("vodNoteRound").value),time:$("vodNoteTime").value.trim(),note:$("vodNoteText").value.trim(),authorUid:currentUser.uid,authorName:isCoach?"NathyKimura":(member?.data()?.name||"Analista"),createdAt:serverTimestamp()});$("vodNoteForm").reset();notice("Apontamento salvo!");await loadVodNotes()}catch(err){console.error("Erro ao salvar apontamento:",err);$("vodNoteError").textContent="Não foi possível salvar. Confira as regras do Firestore.";$("vodNoteError").classList.remove("hidden")}finally{btn.disabled=false}});
+  renderScrimFormOptions();
+
+  $("vodNotesBack").onclick=()=>{if(activeVod?.map)openMap(activeVod.map);else backTo("mapsHome")};
+  $("scrimsHome").onclick=()=>backTo("home");$("homeCrumb").onclick=()=>backTo("mapsHome");$("adminHome").onclick=()=>backTo("home");$("mapCrumbBtn").onclick=()=>backTo("mapPage");
+  document.querySelectorAll(".side-link[data-section]").forEach(b=>b.addEventListener("click",()=>{const target=b.dataset.section;if(target==="scrimsPage")loadScrims();else if(target==="playersPage")loadPlayers();else if(target==="mapsHome"){show("mapsHome");renderMaps()}else show(target)}));
+  $("mapsHomeCrumb").onclick=()=>backTo("home");$("playersHome").onclick=()=>backTo("home");$("championshipsHome").onclick=()=>backTo("home");
+  $("openPlayers").onclick=loadPlayers;$("openMaps").onclick=()=>{show("mapsHome");renderMaps()};$("openScrims").onclick=()=>loadScrims();$("openChampionships").onclick=()=>show("championshipsPage");$("manageTeamBtn").onclick=loadAdmin;
+  async function loadPlayers(navigate=true){
+    if(navigate)show("playersPage");
+    const grid=$("playersGrid");
+    grid.innerHTML='<div class="panel muted">Carregando elenco...</div>';
+    try{
+      const snap=await getDocs(query(collection(db,"users"),where("active","==",true)));
+      const players=snap.docs.map(d=>({uid:d.id,...d.data()}));
+      grid.innerHTML="";
+      if(!players.length){grid.innerHTML='<div class="panel muted">Nenhuma jogadora ativa cadastrada.</div>';return}
+      for(const p of players){
+        const card=document.createElement("article");card.className="player-card";
+        const photo=document.createElement("div");photo.className="player-photo";
+        const nickname=p.nickname||p.name||"Jogadora";
+        if(p.photoPath){try{const url=await signedFileUrl(p.photoPath);const bg=document.createElement("img");bg.src=url;bg.alt="";bg.className="player-photo-bg";bg.setAttribute("aria-hidden","true");const img=document.createElement("img");img.src=url;img.alt="Foto de "+nickname;img.className="player-photo-main";photo.append(bg,img)}catch(e){photo.innerHTML='<span class="player-initial">'+nickname.trim().charAt(0).toUpperCase()+'</span>'}}
+        else photo.innerHTML='<span class="player-initial">'+nickname.trim().charAt(0).toUpperCase()+'</span>';
+        const info=document.createElement("div");info.className="player-info";
+        const h=document.createElement("h3");const trackerLink=document.createElement("a");trackerLink.textContent=nickname;trackerLink.href="https://tracker.gg/valorant/profile/riot/"+encodeURIComponent(nickname.trim())+"/overview";trackerLink.target="_blank";trackerLink.rel="noopener noreferrer";trackerLink.title="Abrir perfil no Tracker.gg";trackerLink.style.color="inherit";trackerLink.style.textDecoration="none";trackerLink.style.cursor="pointer";trackerLink.addEventListener("mouseenter",()=>trackerLink.style.color="var(--cyan, #75d5ff)");trackerLink.addEventListener("mouseleave",()=>trackerLink.style.color="inherit");h.append(trackerLink);
+        const fn=document.createElement("div");fn.className="player-function";fn.textContent=p.function||(p.role==="igl"?"IGL":"Jogadora");
+        info.append(h,fn);card.append(photo,info);
+        const details=document.createElement("div");details.className="player-details";
+        const addDetail=(label,value)=>{const line=document.createElement("div");line.className="player-detail";const key=document.createElement("span");key.className="player-detail-label";key.textContent=label;const val=document.createElement("strong");val.textContent=value||"Não informado";line.append(key,val);details.append(line)};
+        addDetail("Nome",p.fullName);
+        addDetail("Idade",p.age?String(p.age)+" anos":"");
+        addDetail("Aniversário",p.birthDate);
+        addDetail("Cidade/UF",[p.city,p.state].filter(Boolean).join(" / "));
+        addDetail("Twitter",p.twitter);
+        card.append(details);
+        if(isCoach||p.uid===currentUser?.uid){
+          const controls=document.createElement("div");controls.className="player-actions";
+          const edit=document.createElement("button");edit.className="btn";edit.textContent="Editar perfil";
+          edit.onclick=async()=>{
+            const fields=[
+              ["fullName","Nome completo",p.fullName||""],
+              ["nickname","Nickname",p.nickname||""],
+              ["age","Idade",p.age||""],
+              ["birthDate","Data de nascimento (DD/MM/AAAA)",p.birthDate||""],
+              ["city","Cidade",p.city||""],
+              ["state","Estado (UF)",p.state||""],
+              ["twitter","Twitter (@ ou link)",p.twitter||""],
+              ["function","Função no time",p.function||(p.role==="igl"?"IGL":"Jogadora")]
+            ];
+            const updates={};
+            for(const [key,label,current] of fields){const value=prompt(label+":",String(current));if(value===null)return;updates[key]=value.trim()}
+            if(updates.state)updates.state=updates.state.toUpperCase();
+            if(updates.twitter&&!/^(@?[A-Za-z0-9_]{1,15}|https?:\/\/(www\.)?(x\.com|twitter\.com)\/[A-Za-z0-9_]{1,15}\/?(\?.*)?)$/i.test(updates.twitter)){notice("Informe um @ do Twitter ou um link válido do X/Twitter.");return}
+            if(updates.age&&(!/^\d{1,2}$/.test(updates.age)||Number(updates.age)>99||Number(updates.age)<1)){notice("Confira a idade informada.");return}
+            try{await updateDoc(doc(db,"users",p.uid),updates);notice("Informações atualizadas!");await loadPlayers(false)}
+            catch(e){console.error("Erro ao atualizar ficha:",e);notice("Não foi possível salvar as informações: "+(e?.message||"verifique as permissões"))}
+          };
+          controls.append(edit);
+          const photoBtn=document.createElement("button");photoBtn.className="btn";photoBtn.textContent="Minha foto";
+          const file=document.createElement("input");file.type="file";file.accept="image/*";file.hidden=true;photoBtn.onclick=()=>file.click();
+          file.onchange=async()=>{const chosen=file.files?.[0];if(!chosen)return;if(!chosen.type.startsWith("image/")||chosen.size>10*1024*1024){notice("Escolha uma imagem de até 10 MB.");return}photoBtn.disabled=true;photoBtn.textContent="Enviando...";try{const safe=chosen.name.replace(/[^a-zA-Z0-9._-]/g,"_");const owner=p.uid===currentUser?.uid?currentUser.uid:COACH_UID;const path="players/"+owner+"/"+p.uid+"/"+Date.now()+"_"+safe;const {error}=await supabase.storage.from("tactical-files").upload(path,chosen,{contentType:chosen.type,upsert:false});if(error)throw error;await updateDoc(doc(db,"users",p.uid),{photoPath:path});if(p.photoPath&&isCoach){try{await removeStoredFiles([p.photoPath])}catch(removeError){console.warn("Foto nova salva, mas não foi possível apagar a anterior:",removeError)}}notice("Foto atualizada!");await loadPlayers(false)}catch(e){console.error("Erro ao atualizar foto:",e);const detail=e?.message||e?.error_description||e?.code||"erro desconhecido";notice("Falha ao atualizar foto: "+String(detail).slice(0,150))}finally{photoBtn.disabled=false;photoBtn.textContent="Minha foto"}};
+          controls.append(photoBtn,file);card.append(controls);
+        }
+        grid.append(card);
+      }
+    }catch(e){console.error(e);grid.innerHTML="";const err=document.createElement("div");err.className="panel muted";err.textContent="Não foi possível carregar o elenco ("+(e?.code||"erro desconhecido")+"). O Firebase precisa permitir que integrantes ativos leiam a lista de usuários.";grid.append(err)}
+  }
+  $("loginPageForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("loginPageSubmit");b.disabled=true;try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value)}catch(err){$("loginPageError").textContent="E-mail ou senha inválidos. Tente novamente."; $("loginPageError").classList.remove("hidden")}finally{b.disabled=false}});
+  show("loginPage",false);
+  renderMaps();loadMapArtwork();
+</script>
+</body>
+</html>
