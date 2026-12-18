@@ -160,6 +160,20 @@
       </div>
       <div class="panel">
         <div class="section-head" style="margin-top:0"><div><h3>Rounds</h3><div class="muted" style="font-size:12px">Selecione um dos 24 rounds para revisar os dados detectados.</div></div><select id="tacticalReplayRound" style="max-width:130px"></select></div>
+        <div class="panel" style="margin:12px 0;background:var(--surface-2,#101722)">
+          <h3 style="margin-top:0">Sincronização do round</h3>
+          <div class="form-grid">
+            <div class="field"><label for="trRoundStart">Início do round (mm:ss)</label><input id="trRoundStart" placeholder="00:00"></div>
+            <div class="field"><label for="trRoundEnd">Fim do round (mm:ss)</label><input id="trRoundEnd" placeholder="00:00"></div>
+          </div>
+          <div class="actions" style="margin-top:10px;flex-wrap:wrap">
+            <button type="button" class="btn" id="trMarkRoundStart">Marcar início no vídeo</button>
+            <button type="button" class="btn" id="trMarkRoundEnd">Marcar fim no vídeo</button>
+            <button type="button" class="btn" id="trSeekRoundStart">Ir para início</button>
+            <button type="button" class="btn primary" id="trSaveRoundTimes">Salvar tempos</button>
+          </div>
+          <div class="muted" id="trRoundTimeStatus" style="font-size:12px;margin-top:8px">Pause o vídeo no momento desejado e marque o início ou fim.</div>
+        </div>
         <div class="round-summary" id="tacticalReplayRoundSummary"></div>
         <div class="form-grid" style="margin-top:14px">
           <div class="field"><label for="trSide">Lado da Akari</label><select id="trSide"><option value="">Aguardando análise</option><option value="attack">Ataque</option><option value="defense">Defesa</option></select></div>
@@ -275,12 +289,23 @@
     try{const snap=await getDocs(query(collection(db,"users"),where("active","==",true)));tacticalReplayMembers=snap.docs.map(d=>({uid:d.id,...d.data()})).slice(0,5)}catch(e){tacticalReplayMembers=[]}
     await loadTacticalReplayRound(1);show("tacticalReplayPage");await initializeTacticalYouTubePlayer();
   }
+  function formatReplayTime(seconds){
+    if(!Number.isFinite(Number(seconds))||Number(seconds)<0)return "";
+    const total=Math.floor(Number(seconds)),mm=Math.floor(total/60),ss=total%60;
+    return String(mm).padStart(2,"0")+":"+String(ss).padStart(2,"0");
+  }
+  function parseReplayTime(value){
+    const match=String(value||"").trim().match(/^(\\d{1,3}):([0-5]?\\d)$/);
+    return match?Number(match[1])*60+Number(match[2]):null;
+  }
   async function loadTacticalReplayRound(number){
     const n=Number(number);$("tacticalReplayRound").value=String(n);
     const summary=$("tacticalReplayRoundSummary");summary.innerHTML='<div><span class="muted">Round</span><strong>'+n+'/24</strong></div><div><span class="muted">Rastreamento</span><strong>—</strong></div><div><span class="muted">Mortes</span><strong>—</strong></div>';
     let data=tacticalReplayRoundData[n]||{};
     try{const snap=await getDoc(doc(db,"scrims",activeVodId,"tacticalReplayRounds",String(n)));if(snap.exists())data={...data,...snap.data()};tacticalReplayRoundData[n]=data}catch(e){console.warn("Não foi possível carregar correções do round:",e)}
     $("trSide").value=data.side||"";$("trEconomy").value=data.economy||"";$("trResult").value=data.result||"";$("trSpike").value=data.spike||"";$("trEvents").value=data.events||"";
+    $("trRoundStart").value=formatReplayTime(data.startSeconds);$("trRoundEnd").value=formatReplayTime(data.endSeconds);
+    $("trRoundTimeStatus").textContent=(data.startSeconds!=null||data.endSeconds!=null)?"Tempos carregados para este round.":"Marque início e fim no vídeo e salve os tempos.";
     const wrap=$("tacticalReplayPlayers");wrap.innerHTML="";
     for(let i=0;i<5;i++){const member=tacticalReplayMembers[i]||{uid:"player-"+(i+1),nickname:"Jogadora "+(i+1)};const p=(data.players||[]).find(x=>x.uid===member.uid)||{};const card=document.createElement("div");card.className="round-card";const title=document.createElement("strong");title.textContent=member.nickname||member.name||("Jogadora "+(i+1));card.append(title);
       const grid=document.createElement("div");grid.className="form-grid";grid.style.marginTop="8px";
@@ -291,6 +316,37 @@
     $("tacticalReplaySaveStatus").textContent=data.updatedAt?"Correções salvas anteriormente.":"Nenhuma correção salva neste round.";
   }
   $("tacticalReplayRound").addEventListener("change",e=>loadTacticalReplayRound(e.target.value));
+  function markCurrentReplayTime(field){
+    if(!tacticalYouTubePlayer?.getCurrentTime)return notice("O player do YouTube ainda não está pronto.");
+    const value=formatReplayTime(tacticalYouTubePlayer.getCurrentTime());
+    $(field).value=value;
+    $("trRoundTimeStatus").textContent=(field==="trRoundStart"?"Início":"Fim")+" marcado em "+value+". Clique em Salvar tempos.";
+  }
+  $("trMarkRoundStart").addEventListener("click",()=>markCurrentReplayTime("trRoundStart"));
+  $("trMarkRoundEnd").addEventListener("click",()=>markCurrentReplayTime("trRoundEnd"));
+  $("trSeekRoundStart").addEventListener("click",()=>{
+    const seconds=parseReplayTime($("trRoundStart").value);
+    if(seconds===null)return notice("Este round ainda não tem um início válido (mm:ss).");
+    if(!tacticalYouTubePlayer?.seekTo)return notice("O player do YouTube ainda não está pronto.");
+    tacticalYouTubePlayer.seekTo(seconds,true);tacticalYouTubePlayer.playVideo();
+  });
+  $("trSaveRoundTimes").addEventListener("click",async()=>{
+    if(!activeVodId)return notice("Nenhum VOD selecionado.");
+    if(!isCoach&&!isIgl&&!isAnalyst)return notice("Seu perfil não pode marcar os tempos dos rounds.");
+    const n=Number($("tacticalReplayRound").value),start=parseReplayTime($("trRoundStart").value),end=parseReplayTime($("trRoundEnd").value);
+    if($("trRoundStart").value.trim()&&start===null)return notice("Início inválido. Use mm:ss, por exemplo 01:25.");
+    if($("trRoundEnd").value.trim()&&end===null)return notice("Fim inválido. Use mm:ss, por exemplo 02:10.");
+    if(start!==null&&end!==null&&end<=start)return notice("O fim precisa ser depois do início.");
+    const payload={startSeconds:start,endSeconds:end,round:n,updatedAt:serverTimestamp(),correctedBy:currentUser.uid};
+    const button=$("trSaveRoundTimes");button.disabled=true;
+    try{
+      await setDoc(doc(db,"scrims",activeVodId,"tacticalReplayRounds",String(n)),payload,{merge:true});
+      tacticalReplayRoundData[n]={...(tacticalReplayRoundData[n]||{}),...payload};
+      $("trRoundTimeStatus").textContent="Tempos do Round "+n+" salvos.";
+      notice("Tempos do Round "+n+" salvos!");
+    }catch(e){console.error("Erro ao salvar tempos do round:",e);notice("Não foi possível salvar os tempos. Confira as regras do Firestore.")}
+    finally{button.disabled=false}
+  });
   $("openTacticalReplayBtn").addEventListener("click",openTacticalReplay);
   $("tacticalReplayBack").addEventListener("click",()=>show("vodNotesPage"));
   $("tacticalReplayWatch").addEventListener("click",e=>{const link=e.currentTarget.href;if(!link||link==="#" )return;e.preventDefault();window.open(link,"_blank","noopener,noreferrer");});
@@ -299,7 +355,7 @@
     if(!isCoach&&!isIgl&&!isAnalyst)return notice("Seu perfil não pode corrigir a análise.");
     const n=Number($("tacticalReplayRound").value),players=[];
     for(const member of tacticalReplayMembers){const inputs=[...$("tacticalReplayPlayers").querySelectorAll("[data-player-uid='"+member.uid+"']")];const get=k=>inputs.find(x=>x.dataset.positionKey===k);const x=get("x")?.value??"",y=get("y")?.value??"";if((x!==""&&(Number(x)<0||Number(x)>100))||(y!==""&&(Number(y)<0||Number(y)>100)))return notice("As posições X e Y devem ficar entre 0 e 100.");players.push({uid:member.uid,name:member.nickname||member.name||"Jogadora",x:x===""?null:Number(x),y:y===""?null:Number(y),dead:!!get("dead")?.checked})}
-    const payload={round:n,side:$("trSide").value,economy:$("trEconomy").value,result:$("trResult").value,spike:$("trSpike").value,events:$("trEvents").value.trim(),players,correctedBy:currentUser.uid,updatedAt:serverTimestamp()};
+    const payload={round:n,startSeconds:parseReplayTime($("trRoundStart").value),endSeconds:parseReplayTime($("trRoundEnd").value),side:$("trSide").value,economy:$("trEconomy").value,result:$("trResult").value,spike:$("trSpike").value,events:$("trEvents").value.trim(),players,correctedBy:currentUser.uid,updatedAt:serverTimestamp()};
     const button=$("saveTacticalReplayRound");button.disabled=true;
     try{await setDoc(doc(db,"scrims",activeVodId,"tacticalReplayRounds",String(n)),payload,{merge:true});tacticalReplayRoundData[n]=payload;$("tacticalReplaySaveStatus").textContent="Correções salvas.";notice("Correções do round "+n+" salvas!")}catch(e){console.error("Erro ao salvar Tactical Replay:",e);notice("Não foi possível salvar. Confira as regras do Firestore para scrims/{id}/tacticalReplayRounds.")}finally{button.disabled=false}
   });
