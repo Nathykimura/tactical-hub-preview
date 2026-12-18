@@ -226,18 +226,54 @@
 
   let tacticalReplayRoundData={}, tacticalReplayMembers=[];
   function youtubeEmbedUrl(url){
-    try{const u=new URL(url);let id="";if(u.hostname.includes("youtu.be"))id=u.pathname.slice(1);else if(u.pathname==="/live"||u.pathname.startsWith("/live/"))id=u.pathname.split("/")[2]||u.pathname.split("/")[1];else if(u.pathname.startsWith("/embed/"))id=u.pathname.split("/")[2];else id=u.searchParams.get("v")||"";return id?"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id):""}catch(e){return ""}
+    try{const u=new URL(url);let id="";if(u.hostname.includes("youtu.be"))id=u.pathname.slice(1);else if(u.pathname==="/live"||u.pathname.startsWith("/live/"))id=u.pathname.split("/")[2]||u.pathname.split("/")[1];else if(u.pathname.startsWith("/embed/"))id=u.pathname.split("/")[2];else id=u.searchParams.get("v")||"";return id?"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?enablejsapi=1&origin="+encodeURIComponent(location.origin):""}catch(e){return ""}
+  }
+  let tacticalYouTubePlayer=null, youtubeApiPromise=null;
+  function loadYouTubeIframeApi(){
+    if(window.YT?.Player)return Promise.resolve(window.YT);
+    if(youtubeApiPromise)return youtubeApiPromise;
+    youtubeApiPromise=new Promise((resolve,reject)=>{
+      const previous=window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady=()=>{try{previous?.()}catch(e){};resolve(window.YT)};
+      if(!document.querySelector('script[data-youtube-iframe-api]')){
+        const script=document.createElement("script");script.src="https://www.youtube.com/iframe_api";script.async=true;script.dataset.youtubeIframeApi="true";
+        script.onerror=()=>reject(new Error("Não foi possível carregar a API do YouTube."));
+        document.head.appendChild(script);
+      }
+      setTimeout(()=>{if(!window.YT?.Player)reject(new Error("A API do YouTube demorou para responder."))},15000);
+    });
+    return youtubeApiPromise;
+  }
+  async function initializeTacticalYouTubePlayer(){
+    try{
+      await loadYouTubeIframeApi();
+      if(tacticalYouTubePlayer?.destroy)tacticalYouTubePlayer.destroy();
+      tacticalYouTubePlayer=new YT.Player("tacticalReplayFrame",{
+        events:{
+          onReady:()=>{$("tacticalReplayStatus").textContent="YouTube conectado. Reprodução e tempo do vídeo disponíveis; leitura do minimapa ainda não está ativa."},
+          onStateChange:event=>{
+            const states={"-1":"Não iniciado",0:"Vídeo encerrado",1:"Reproduzindo",2:"Pausado",3:"Carregando",5:"Pronto"};
+            const current=tacticalYouTubePlayer?.getCurrentTime?.()||0;
+            const mm=String(Math.floor(current/60)).padStart(2,"0"),ss=String(Math.floor(current%60)).padStart(2,"0");
+            $("tacticalReplayStatus").textContent="YouTube conectado · "+(states[event.data]||"Estado desconhecido")+" · "+mm+":"+ss;
+          }
+        }
+      });
+    }catch(error){
+      console.warn("YouTube IFrame API:",error);
+      $("tacticalReplayStatus").textContent="VOD carregado, mas o controle avançado do YouTube não ficou disponível neste navegador.";
+    }
   }
   async function openTacticalReplay(){
     if(!activeVod?.id)return notice("Abra um VOD salvo para iniciar o Tactical Replay.");
     $("tacticalReplayMatchTitle").textContent=(activeVod.map||"Mapa não informado")+" · "+(activeVod.opponent||"Scrim");
     $("tacticalReplayWatch").href=activeVod.youtubeUrl||"#";
     $("tacticalReplayFrame").src=youtubeEmbedUrl(activeVod.youtubeUrl||"");
-    $("tacticalReplayStatus").textContent="VOD vinculado. Motor de visão computacional ainda precisa ser conectado para preencher posições e eventos automaticamente.";
+    $("tacticalReplayStatus").textContent="Conectando ao YouTube...";
     const selector=$("tacticalReplayRound");selector.innerHTML="";
     for(let n=1;n<=24;n++){const o=document.createElement("option");o.value=String(n);o.textContent="Round "+n;selector.append(o)}
     try{const snap=await getDocs(query(collection(db,"users"),where("active","==",true)));tacticalReplayMembers=snap.docs.map(d=>({uid:d.id,...d.data()})).slice(0,5)}catch(e){tacticalReplayMembers=[]}
-    await loadTacticalReplayRound(1);show("tacticalReplayPage");
+    await loadTacticalReplayRound(1);show("tacticalReplayPage");await initializeTacticalYouTubePlayer();
   }
   async function loadTacticalReplayRound(number){
     const n=Number(number);$("tacticalReplayRound").value=String(n);
