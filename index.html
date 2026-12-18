@@ -257,6 +257,7 @@
   $("tacticalReplayRound").addEventListener("change",e=>loadTacticalReplayRound(e.target.value));
   $("openTacticalReplayBtn").addEventListener("click",openTacticalReplay);
   $("tacticalReplayBack").addEventListener("click",()=>show("vodNotesPage"));
+  $("tacticalReplayWatch").addEventListener("click",e=>{const link=e.currentTarget.href;if(!link||link==="#" )return;e.preventDefault();window.open(link,"_blank","noopener,noreferrer");});
   $("saveTacticalReplayRound").addEventListener("click",async()=>{
     if(!activeVodId)return notice("Nenhum VOD selecionado.");
     if(!isCoach&&!isIgl&&!isAnalyst)return notice("Seu perfil não pode corrigir a análise.");
