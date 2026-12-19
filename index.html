@@ -305,6 +305,7 @@
     try{const snap=await getDoc(doc(db,"scrims",activeVodId,"tacticalReplayRounds",String(n)));if(snap.exists())data={...data,...snap.data()};tacticalReplayRoundData[n]=data}catch(e){console.warn("Não foi possível carregar correções do round:",e)}
     $("trSide").value=data.side||"";$("trEconomy").value=data.economy||"";$("trResult").value=data.result||"";$("trSpike").value=data.spike||"";$("trEvents").value=data.events||"";
     $("trRoundStart").value=formatReplayTime(data.startSeconds);$("trRoundEnd").value=formatReplayTime(data.endSeconds);
+    $("trRoundStart").dataset.seconds=data.startSeconds??"";$("trRoundEnd").dataset.seconds=data.endSeconds??"";
     $("trRoundTimeStatus").textContent=(data.startSeconds!=null||data.endSeconds!=null)?"Tempos carregados para este round.":"Marque início e fim no vídeo e salve os tempos.";
     const wrap=$("tacticalReplayPlayers");wrap.innerHTML="";
     for(let i=0;i<5;i++){const member=tacticalReplayMembers[i]||{uid:"player-"+(i+1),nickname:"Jogadora "+(i+1)};const p=(data.players||[]).find(x=>x.uid===member.uid)||{};const card=document.createElement("div");card.className="round-card";const title=document.createElement("strong");title.textContent=member.nickname||member.name||("Jogadora "+(i+1));card.append(title);
@@ -318,8 +319,9 @@
   $("tacticalReplayRound").addEventListener("change",e=>loadTacticalReplayRound(e.target.value));
   function markCurrentReplayTime(field){
     if(!tacticalYouTubePlayer?.getCurrentTime)return notice("O player do YouTube ainda não está pronto.");
-    const value=formatReplayTime(tacticalYouTubePlayer.getCurrentTime());
-    $(field).value=value;
+    const seconds=Number(tacticalYouTubePlayer.getCurrentTime());
+    const value=formatReplayTime(seconds);
+    $(field).value=value;$(field).dataset.seconds=String(seconds);
     $("trRoundTimeStatus").textContent=(field==="trRoundStart"?"Início":"Fim")+" marcado em "+value+". Clique em Salvar tempos.";
   }
   $("trMarkRoundStart").addEventListener("click",()=>markCurrentReplayTime("trRoundStart"));
@@ -333,9 +335,11 @@
   $("trSaveRoundTimes").addEventListener("click",async()=>{
     if(!activeVodId)return notice("Nenhum VOD selecionado.");
     if(!isCoach&&!isIgl&&!isAnalyst)return notice("Seu perfil não pode marcar os tempos dos rounds.");
-    const n=Number($("tacticalReplayRound").value),start=parseReplayTime($("trRoundStart").value),end=parseReplayTime($("trRoundEnd").value);
-    if($("trRoundStart").value.trim()&&start===null)return notice("Início inválido. Use mm:ss, por exemplo 01:25.");
-    if($("trRoundEnd").value.trim()&&end===null)return notice("Fim inválido. Use mm:ss, por exemplo 02:10.");
+    const n=Number($("tacticalReplayRound").value);
+    const start=$("trRoundStart").dataset.seconds!==undefined&&$("trRoundStart").dataset.seconds!==""?Number($("trRoundStart").dataset.seconds):parseReplayTime($("trRoundStart").value);
+    const end=$("trRoundEnd").dataset.seconds!==undefined&&$("trRoundEnd").dataset.seconds!==""?Number($("trRoundEnd").dataset.seconds):parseReplayTime($("trRoundEnd").value);
+    if($("trRoundStart").value.trim()&&(start===null||!Number.isFinite(start)))return notice("Início inválido. Clique em Marcar início no vídeo novamente.");
+    if($("trRoundEnd").value.trim()&&(end===null||!Number.isFinite(end)))return notice("Fim inválido. Clique em Marcar fim no vídeo novamente.");
     if(start!==null&&end!==null&&end<=start)return notice("O fim precisa ser depois do início.");
     const payload={startSeconds:start,endSeconds:end,round:n,updatedAt:serverTimestamp(),correctedBy:currentUser.uid};
     const button=$("trSaveRoundTimes");button.disabled=true;
